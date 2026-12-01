@@ -1456,7 +1456,8 @@
             qrImg.src = qrDataUrl;
             dlBtn.href = qrDataUrl;
             dlBtn.download = isDeposit
-              ? `QRIS-DP50-PHOENIX-DISSERT-${payableAmount}.png` : `QRIS-PHOENIX-DISSERT-${payableAmount}.png`;
+              ? `QRIS-DP50-PHOENIX-DISSERT-${payableAmount}.png`
+              : `QRIS-PHOENIX-DISSERT-${payableAmount}.png`;
             statusBadge.textContent = isDeposit
               ? `✅ Nominal DP 50% (${formatRupiah(payableAmount)}) Otomatis Terisi`
               : `✅ Nominal ${formatRupiah(payableAmount)} Otomatis Terisi`;
@@ -1564,15 +1565,29 @@
         const angle = (Math.PI * 2 * i) / 8;
         const dist = 28 + Math.random() * 24;
         spark.style.left = `${e.clientX}px`;
-        spark.style.top = `${e.clientY}px`; spark.style.background = colors[i \% colors.length]; spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-        spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`); document.body.appendChild(spark); setTimeout(() => spark.remove(), 650); } }  function renderMenu() { const grid = document.getElementById("menu-grid"); const filtered = currentFilter === "all" ? MENU_ITEMS : MENU_ITEMS.filter(item => item.category === currentFilter);  document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
+        spark.style.top = `${e.clientY}px`;
+        spark.style.background = colors[i % colors.length];
+        spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 650);
+      }
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const filtered = currentFilter === "all"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === currentFilter);
+
+      document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
 
       grid.innerHTML = filtered.map((item, idx) => {
         const qty = cart[item.id] || 0;
         const fallback = createFallbackSVG(item.name, item.fallbackColor);
 
         return `
-          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg:${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay:${idx * 0.06}s;">
+          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg: ${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay: ${idx * 0.06}s;">
             <div class="card-img-wrap">
               <span class="card-tag">${item.tag}</span>
               <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';" />
@@ -1581,7 +1596,8 @@
               <h3 class="card-title">${item.name}</h3>
               <p class="card-desc">${item.desc}</p>
               <div class="card-footer">
-                <span class="price">${formatRupiah(item.price)}</span>${qty === 0
+                <span class="price">${formatRupiah(item.price)}</span>
+                ${qty === 0
                   ? `<button class="btn-add" onclick="updateQty('${item.id}', 1, event)">+ Pilih</button>`
                   : `<div class="qty-control">
                       <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
@@ -1711,7 +1727,7 @@
         if (isDepositActive) {
           fullBtn.classList.remove("active");
           dpBtn.classList.add("active");
-          modeHint.innerHTML = `Kamu memilih <b>Deposit / DP 50%</b> (${formatRupiah(depositAmount)} sekarang, sisa${formatRupiah(remainingAmount)} saat pesanan siap/diantar).`;
+          modeHint.innerHTML = `Kamu memilih <b>Deposit / DP 50%</b> (${formatRupiah(depositAmount)} sekarang, sisa ${formatRupiah(remainingAmount)} saat pesanan siap/diantar).`;
         } else {
           dpBtn.classList.remove("active");
           fullBtn.classList.add("active");
@@ -1758,4 +1774,452 @@
           </div>
         `).join("")}
         <div class="order-shipping-row">
-          <span>${isDelivery ? `Ongkir (${selectedZoneName})` : "Ongkir (Ambil di
+          <span>${isDelivery ? `Ongkir (${selectedZoneName})` : "Ongkir (Ambil di Tempat)"}</span>
+          <span>${isDelivery ? formatRupiah(shippingCost) : "Rp 0"}</span>
+        </div>
+        <div class="order-total">
+          <span>${isDepositActive ? "Total Keseluruhan" : "Total Pembayaran"}</span>
+          <span>${formatRupiah(grandTotal)}</span>
+        </div>
+        ${isDepositActive ? `
+          <div class="order-deposit-row">
+            <span>💳 Deposit / DP 50% (Bayar Sekarang)</span>
+            <span>${formatRupiah(depositAmount)}</span>
+          </div>
+          <div class="order-remaining-row">
+            <span>Sisa Pelunasan (50%)</span>
+            <span>${formatRupiah(remainingAmount)}</span>
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("qris-amount-label").textContent = isDepositActive
+        ? "NOMINAL DEPOSIT / DP 50% (BAYAR SEKARANG)"
+        : "TOTAL PEMBAYARAN";
+      document.getElementById("qris-amount").textContent = formatRupiah(payableNow);
+      document.getElementById("btn-qr-amount").textContent = formatRupiah(payableNow);
+
+      const qrisNoteEl = document.getElementById("qris-note-text");
+      qrisNoteEl.innerHTML = isDepositActive
+        ? `Scan kode QRIS di atas untuk membayar <strong>Deposit 50% (${formatRupiah(payableNow)})</strong>. Nominal otomatis terisi di aplikasi pembayaranmu, lalu lampirkan bukti transfer di WhatsApp.`
+        : `Scan kode QRIS di atas dengan <strong>GoPay, DANA, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal tagihan otomatis muncul di aplikasi pembayaranmu!`;
+
+      if (selectedPayment === "QRIS / Scan QR") {
+        refreshDynamicQrDisplay(payableNow, isDepositActive);
+      }
+    }
+
+    function openModal() {
+      const { items } = getCartSummary();
+      if (items.length === 0) return;
+      updateOrderSummary();
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function closeModalOnOutside(e) {
+      if (e.target.id === "checkout-modal") closeModal();
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const {
+        items,
+        totalQty,
+        subtotalMenu,
+        isDelivery,
+        shippingCost,
+        grandTotal,
+        isMandatoryDeposit,
+        isDepositActive,
+        depositAmount,
+        remainingAmount,
+        payableNow
+      } = getCartSummary();
+
+      if (items.length === 0) return;
+
+      const name = document.getElementById("cust-name").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const orderType = document.getElementById("order-type").value;
+      const note = document.getElementById("cust-note").value.trim();
+
+      const itemLines = items
+        .map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.subtotal)}`)
+        .join("\n");
+
+      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n`;
+      if (isMandatoryDeposit) {
+        message += `_(Pesanan Partai: ${totalQty} Porsi)_\n`;
+      }
+      message += `\n*Detail Pesanan:*\n${itemLines}\n\n`;
+      message += `*Subtotal Menu (${totalQty} Porsi):* ${formatRupiah(subtotalMenu)}\n`;
+      if (isDelivery) {
+        message += `*Ongkir (${selectedZoneName}):* ${formatRupiah(shippingCost)}\n`;
+      } else {
+        message += `*Ongkir:* Rp 0 (Ambil di Tempat)\n`;
+      }
+      message += `*Total Keseluruhan:* ${formatRupiah(grandTotal)}\n`;
+
+      if (isDepositActive) {
+        message += `*Skema Pembayaran:* Deposit / DP 50%\n`;
+        message += `*Nominal Deposit 50%:* ${formatRupiah(depositAmount)}\n`;
+        message += `*Sisa Pelunasan (50%):* ${formatRupiah(remainingAmount)}\n`;
+      } else {
+        message += `*Skema Pembayaran:* Bayar Penuh (100%)\n`;
+      }
+
+      message += `-------------------------\n`;
+      message += `*Nama:* ${name}\n`;
+      message += `*Alamat Lengkap:* ${address}\n`;
+      message += `*Pengambilan:* ${orderType}\n`;
+      if (isDelivery) {
+        message += `*Wilayah Ongkir:* ${selectedZoneName}\n`;
+      }
+      message += `*Metode Pembayaran:* ${selectedPayment}\n`;
+      if (note) {
+        message += `*Catatan:* ${note}\n`;
+      }
+
+      if (isDepositActive) {
+        message += `\nSaya akan melampirkan *bukti transfer Deposit 50%* sebesar *${formatRupiah(payableNow)}* via ${selectedPayment} di chat ini ya Kak. 🙏`;
+      } else if (selectedPayment === "QRIS / Scan QR") {
+        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* sebesar *${formatRupiah(payableNow)}* di chat ini ya Kak. 🙏`;
+      } else {
+        message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
+      }
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    // ==========================================
+    // ANIMASI BURUNG PHOENIX API REALISTIS (CANVAS ENGINE)
+    // ==========================================
+    (function initRealisticPhoenix() {
+      const canvas = document.getElementById("phoenix-sky-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let t = 0;
+      let embers = [];
+      let trailParticles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.offsetWidth;
+        height = canvas.offsetHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initEmbers() {
+        embers = Array.from({ length: 45 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1 + Math.random() * 2.5,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: -0.6 - Math.random() * 1.4,
+          life: Math.random() * 100,
+          hue: 22 + Math.random() * 32
+        }));
+      }
+
+      function spawnTrail(x, y, vx, vy, size, hue) {
+        trailParticles.push({
+          x,
+          y,
+          vx: vx + (Math.random() - 0.5) * 0.9,
+          vy: vy + (Math.random() - 0.5) * 0.9,
+          size,
+          alpha: 0.95,
+          decay: 0.022 + Math.random() * 0.018,
+          hue
+        });
+      }
+
+      // Menggambar sayap burung phoenix berlapis bulu api realistis
+      function drawPhoenixWing(side, flapAngle, wingSpan) {
+        ctx.save();
+        ctx.scale(side, 1);
+
+        const primaryFeathers = 14;
+        for (let i = primaryFeathers - 1; i >= 0; i--) {
+          const ratio = i / (primaryFeathers - 1); // 0 = pangkal, 1 = ujung sayap luar
+          const spreadAngle = -0.35 + ratio * 1.18 + Math.sin(flapAngle - ratio * 0.65) * 0.42;
+          const length = wingSpan * (0.48 + Math.sin(ratio * Math.PI * 0.72) * 0.56);
+          const rootX = 8 + ratio * 18;
+          const rootY = -2 + Math.sin(flapAngle) * 4 * ratio;
+
+          ctx.save();
+          ctx.translate(rootX, rootY);
+          ctx.rotate(spreadAngle);
+
+          // Gradasi warna bulu api dari putih-emas di pangkal ke jingga-merah di ujung
+          const grad = ctx.createLinearGradient(0, 0, length, 0);
+          grad.addColorStop(0, "rgba(255, 251, 235, 0.98)");
+          grad.addColorStop(0.28, "rgba(253, 224, 71, 0.95)");
+          grad.addColorStop(0.68, "rgba(249, 115, 22, 0.92)");
+          grad.addColorStop(1, "rgba(220, 38, 38, 0.15)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, -3.5);
+          ctx.quadraticCurveTo(length * 0.55, -8.5, length, 0);
+          ctx.quadraticCurveTo(length * 0.55, 6.5, 0, 3.5);
+          ctx.closePath();
+          ctx.fill();
+
+          // Tulang bulu bercahaya
+          ctx.strokeStyle = "rgba(254, 249, 195, 0.75)";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(length * 0.85, 0);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // Lapisan bulu penutup sayap atas (secondary coverts)
+        for (let j = 0; j < 8; j++) {
+          const r = j / 7;
+          const ang = -0.25 + r * 0.95 + Math.sin(flapAngle - r * 0.4) * 0.35;
+          const len = wingSpan * (0.32 + r * 0.25);
+          ctx.save();
+          ctx.translate(6 + r * 12, -1);
+          ctx.rotate(ang);
+          const g2 = ctx.createLinearGradient(0, 0, len, 0);
+          g2.addColorStop(0, "#ffffff");
+          g2.addColorStop(0.5, "#fde047");
+          g2.addColorStop(1, "rgba(234, 88, 12, 0)");
+          ctx.fillStyle = g2;
+          ctx.beginPath();
+          ctx.moveTo(0, -3);
+          ctx.quadraticCurveTo(len * 0.6, -6, len, 0);
+          ctx.quadraticCurveTo(len * 0.6, 5, 0, 3);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      // Menggambar ekor bulu panjang phoenix bergelombang
+      function drawPhoenixTail(cx, cy, time) {
+        const plumes = 5;
+        for (let p = 0; p < plumes; p++) {
+          const offset = (p - (plumes - 1) / 2);
+          const len = 78 + (2 - Math.abs(offset)) * 22;
+          const wave1 = Math.sin(time * 4.2 + p * 0.7) * (10 + Math.abs(offset) * 4);
+          const wave2 = Math.cos(time * 3.5 + p * 0.9) * (16 + Math.abs(offset) * 5);
+
+          const startX = cx + offset * 3.5;
+          const startY = cy + 12;
+          const cp1X = startX + offset * 10 + wave1;
+          const cp1Y = startY + len * 0.45;
+          const endX = startX + offset * 18 + wave2;
+          const endY = startY + len;
+
+          const tailGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+          tailGrad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+          tailGrad.addColorStop(0.45, "rgba(249, 115, 22, 0.85)");
+          tailGrad.addColorStop(0.85, "rgba(225, 29, 72, 0.55)");
+          tailGrad.addColorStop(1, "rgba(220, 38, 38, 0)");
+
+          ctx.strokeStyle = tailGrad;
+          ctx.lineWidth = 4.5 - Math.abs(offset) * 0.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(cp1X, cp1Y, endX, endY);
+          ctx.stroke();
+
+          // Mata bulu emas di ujung ekor phoenix
+          if (Math.random() < 0.35) {
+            spawnTrail(endX, endY, (Math.random() - 0.5) * 0.6, 0.4, 2.2, 42);
+          }
+          ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
+          ctx.beginPath();
+          ctx.ellipse(endX, endY - 4, 3.2, 5.5, offset * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Menggambar Burung Phoenix Utama yang Gagah di Tengah Atas
+      function drawMainPhoenix(cx, cy, time) {
+        const hoverY = Math.sin(time * 3.2) * 6;
+        const hoverX = Math.cos(time * 1.8) * 8;
+        const px = cx + hoverX;
+        const py = cy + hoverY;
+        const flap = time * 5.2;
+        const wingSpan = Math.min(138, width * 0.32);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        // Aura cahaya api di belakang burung phoenix
+        const aura = ctx.createRadialGradient(px, py, 6, px, py, wingSpan * 1.15);
+        aura.addColorStop(0, "rgba(254, 240, 138, 0.42)");
+        aura.addColorStop(0.45, "rgba(249, 115, 22, 0.22)");
+        aura.addColorStop(1, "rgba(220, 38, 38, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(px, py, wingSpan * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ekor panjang berkibar
+        drawPhoenixTail(px, py, time);
+
+        // Sayap Kiri & Kanan
+        ctx.save();
+        ctx.translate(px, py);
+        drawPhoenixWing(1, flap, wingSpan);
+        drawPhoenixWing(-1, flap, wingSpan);
+        ctx.restore();
+
+        // Tubuh, Leher & Jambul Mahkota Phoenix
+        const bodyGrad = ctx.createLinearGradient(px, py - 28, px, py + 22);
+        bodyGrad.addColorStop(0, "#ffffff");
+        bodyGrad.addColorStop(0.35, "#fef08a");
+        bodyGrad.addColorStop(0.75, "#f97316");
+        bodyGrad.addColorStop(1, "#dc2626");
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(px, py - 24);
+        ctx.bezierCurveTo(px + 9, py - 14, px + 11, py + 4, px, py + 20);
+        ctx.bezierCurveTo(px - 11, py + 4, px - 9, py - 14, px, py - 24);
+        ctx.fill();
+
+        // Tiga helai jambul mahkota api di kepala
+        for (let c = -1; c <= 1; c++) {
+          const crestSway = Math.sin(time * 6 + c) * 2.5;
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = c === 0 ? 2.4 : 1.7;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(px + c * 2.5, py - 22);
+          ctx.quadraticCurveTo(px + c * 7 + crestSway, py - 33, px + c * 11 + crestSway, py - 39 + Math.abs(c) * 3);
+          ctx.stroke();
+        }
+
+        // Paruh & Mata Bercahaya
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.moveTo(px - 2.5, py - 20);
+        ctx.lineTo(px + 2.5, py - 20);
+        ctx.lineTo(px, py - 13);
+        ctx.closePath();
+        ctx.fill();
+
+        // Percikan api dari ujung sayap saat mengepak
+        if (Math.random() < 0.65) {
+          const side = Math.random() > 0.5 ? 1 : -1;
+          const tipX = px + side * (wingSpan * (0.75 + Math.cos(flap) * 0.15));
+          const tipY = py + Math.sin(flap) * 18;
+          spawnTrail(tipX, tipY, side * 0.7, -0.8 - Math.random() * 0.8, 2.6, 35);
+        }
+
+        ctx.restore();
+      }
+
+      // Burung Phoenix kedua yang terbang melintas cepat di latar langit
+      function drawSkyPhoenix(time) {
+        const cycle = (time * 0.14) % 1;
+        const sx = -80 + cycle * (width + 160);
+        const sy = 36 + Math.sin(cycle * Math.PI * 2.5) * 16;
+        const flap = time * 9;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.translate(sx, sy);
+        ctx.rotate(Math.cos(cycle * Math.PI * 2.5) * 0.18);
+
+        // Jejak api melintas
+        spawnTrail(sx - 12, sy, -1.4, (Math.random() - 0.5) * 0.5, 3.2, 28);
+
+        // Sayap burung melintas
+        const wingY = Math.sin(flap) * 14;
+        const g = ctx.createLinearGradient(-28, 0, 18, 0);
+        g.addColorStop(0, "rgba(234, 88, 12, 0)");
+        g.addColorStop(0.5, "rgba(251, 146, 60, 0.85)");
+        g.addColorStop(1, "rgba(254, 240, 138, 0.95)");
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(14, 0);
+        ctx.quadraticCurveTo(-4, -18 + wingY, -24, -10 + wingY * 1.3);
+        ctx.quadraticCurveTo(-8, 2, -28, 8);
+        ctx.quadraticCurveTo(-4, 6, 14, 0);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function animate() {
+        t += 0.016;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Partikel bara api naik di latar belakang
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (const e of embers) {
+          e.x += e.vx + Math.sin(t * 2 + e.life) * 0.35;
+          e.y += e.vy;
+          if (e.y < -10) {
+            e.y = height + 10;
+            e.x = Math.random() * width;
+          }
+          const alpha = 0.35 + Math.sin(t * 4 + e.life) * 0.35;
+          ctx.fillStyle = `hsla(${e.hue}, 100%, 62%, ${Math.max(0.15, alpha)})`;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Jejak partikel api dari kepakan sayap & ekor
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const p = trailParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.size *= 0.97;
+          if (p.alpha <= 0) {
+            trailParticles.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `hsla(${p.hue}, 100%, 60%, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 3. Burung Phoenix kecil melintas cepat di langit
+        drawSkyPhoenix(t);
+
+        // 4. Burung Phoenix Utama yang gagah di tengah atas
+        drawMainPhoenix(width / 2, 74, t);
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        initEmbers();
+      });
+
+      resize();
+      initEmbers();
+      animate();
+    })();
+
+    renderMenu();
+  </script>
+</body>
+</html>
