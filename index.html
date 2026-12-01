@@ -955,9 +955,9 @@
     <div class="hero-content">
       <div class="phoenix-stage-spacer" aria-hidden="true"></div>
 
-      <div class="badge-top">🔥 Tiramisu Sodok & Gabin Ice Cream • Fresh Homemade</div>
+      <div class="badge-top" id="hero-badge">🔥 Fresh Homemade</div>
       <h1>PHOENIX DISSERT</h1>
-      <p>Nikmati lembutnya Tiramisu Sodok dan Gabin Ice Cream aneka rasa segar. Pilih varian favoritmu di bawah ini!</p>
+      <p id="hero-subtitle">Pilih varian favoritmu di bawah ini — daftar dan jumlah menu otomatis menyesuaikan katalog.</p>
 
       <div class="bulk-banner">🎉 MENERIMA PESANAN PARTAI KECIL DAN BESAR 🎉</div>
 
@@ -975,16 +975,12 @@
       <span>⚠️ Pemesanan <strong>di atas 10 porsi</strong> wajib melakukan <strong>Deposit 50%</strong></span>
     </div>
 
-    <!-- Filter Kategori -->
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterMenu('all', this)">✨ Semua Menu (12)</button>
-      <button class="filter-btn" onclick="filterMenu('gabin', this)">🍦 Gabin Ice Cream (6)</button>
-      <button class="filter-btn" onclick="filterMenu('tiramisu', this)">🍰 Tiramisu Sodok (6)</button>
-    </div>
+    <!-- Filter Kategori Otomatis -->
+    <div class="filter-bar" id="filter-bar"></div>
 
     <div class="section-title">
       <h2 id="section-heading">Semua Menu</h2>
-      <span id="menu-count">12 Menu Tersedia</span>
+      <span id="menu-count">0 Menu Tersedia</span>
     </div>
 
     <!-- Grid Menu -->
@@ -1119,17 +1115,30 @@
 
   <script>
     // ==========================================
-    // PENGATURAN TOKO & DAFTAR MENU
+    // PENGATURAN TOKO & DAFTAR MENU OTOMATIS
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
-    const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span)
-    const DEPOSIT_MIN_QTY = 10; // Di atas 10 porsi wajib deposit 50%
-    const DEPOSIT_RATE = 0.5;   // 50%
+    const WHATSAPP_NUMBER = "6288986096048";
+    const DEPOSIT_MIN_QTY = 10;
+    const DEPOSIT_RATE = 0.5;
 
     const MANUAL_STATIC_QRIS = "";
 
+    // Label kategori otomatis: jika ada kategori baru ditambahkan ke MENU_ITEMS,
+    // label & jumlahnya akan otomatis muncul di filter bar.
+    const CATEGORY_META = {
+      gabin: {
+        filterLabel: "🍦 Gabin Ice Cream",
+        sectionTitle: "Gabin Ice Cream"
+      },
+      tiramisu: {
+        filterLabel: "🍰 Tiramisu Sodok",
+        sectionTitle: "Tiramisu Sodok"
+      }
+    };
+
     const MENU_ITEMS = [
-      // ================= GABIN ICE CREAM (DARI FOTO YANG DIUPLOAD) =================
+      // ================= GABIN ICE CREAM =================
       {
         id: "gabin-cookies-cream",
         name: "Gabin Ice Cream Cookies & Cream",
@@ -1325,6 +1334,60 @@
         <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="16">${STORE_NAME}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Menghitung kategori & jumlah menu secara dinamis dari MENU_ITEMS
+    function getCategoryCounts() {
+      const counts = { all: MENU_ITEMS.length };
+      for (const item of MENU_ITEMS) {
+        const cat = item.category || "lainnya";
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+      return counts;
+    }
+
+    function getCategoryTitle(cat) {
+      if (cat === "all") return "Semua Menu";
+      if (CATEGORY_META[cat]?.sectionTitle) return CATEGORY_META[cat].sectionTitle;
+      return cat.charAt(0).toUpperCase() + cat.slice(1);
+    }
+
+    function getCategoryFilterLabel(cat) {
+      if (CATEGORY_META[cat]?.filterLabel) return CATEGORY_META[cat].filterLabel;
+      return "🍽️ " + (cat.charAt(0).toUpperCase() + cat.slice(1));
+    }
+
+    function updateStorefrontSummary(counts) {
+      const uniqueCategories = Object.keys(counts).filter(k => k !== "all");
+      const categoryLabels = uniqueCategories.map(c => getCategoryTitle(c));
+      const badgeEl = document.getElementById("hero-badge");
+      const subEl = document.getElementById("hero-subtitle");
+
+      if (badgeEl) {
+        badgeEl.textContent = `🔥 ${categoryLabels.join(" & ")} • ${counts.all} Varian`;
+      }
+      if (subEl) {
+        subEl.textContent = `Menampilkan ${counts.all} menu siap pesan dari ${uniqueCategories.length} kategori (${categoryLabels.join(", ")}).`;
+      }
+    }
+
+    function renderFilterBar() {
+      const counts = getCategoryCounts();
+      updateStorefrontSummary(counts);
+
+      if (currentFilter !== "all" && !counts[currentFilter]) {
+        currentFilter = "all";
+      }
+
+      const bar = document.getElementById("filter-bar");
+      const categories = ["all", ...Object.keys(counts).filter(k => k !== "all")];
+
+      bar.innerHTML = categories.map(cat => {
+        const label = cat === "all" ? "✨ Semua Menu" : getCategoryFilterLabel(cat);
+        const count = counts[cat] || 0;
+        const activeClass = currentFilter === cat ? "active" : "";
+        return `<button type="button" class="filter-btn ${activeClass}" onclick="filterMenu('${cat}', this)">${label} (${count})</button>`;
+      }).join("");
     }
 
     // ==========================================
@@ -1652,41 +1715,43 @@
     }
 
     function renderMenu() {
+      renderFilterBar();
+
       const grid = document.getElementById("menu-grid");
       const filtered = currentFilter === "all"
         ? MENU_ITEMS
         : MENU_ITEMS.filter(item => item.category === currentFilter);
 
-      const headingMap = {
-        all: "Semua Menu",
-        gabin: "Gabin Ice Cream",
-        tiramisu: "Tiramisu Sodok"
-      };
-
-      document.getElementById("section-heading").textContent = headingMap[currentFilter] || "Menu";
+      document.getElementById("section-heading").textContent = getCategoryTitle(currentFilter);
       document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);">Belum ada menu tersedia.</p>`;
+        return;
+      }
 
       grid.innerHTML = filtered.map((item, idx) => {
         const qty = cart[item.id] || 0;
         const fallback = createFallbackSVG(item.name, item.fallbackColor);
+        const tagText = item.tag || getCategoryFilterLabel(item.category);
 
         return `
-          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg: ${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay: ${idx * 0.04}s;">
+          <article class="card" style="--card-border: ${item.borderColor || "#fed7aa"}; --tag-bg: ${item.tagBg || "linear-gradient(135deg, #b91c1c, #ea580c)"}; --accent-color: ${item.accentColor || "#ea580c"}; animation-delay: ${idx * 0.04}s;">
             <div class="card-img-wrap">
-              <span class="card-tag">${item.tag}</span>
+              <span class="card-tag">${tagText}</span>
               <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';" />
             </div>
             <div class="card-body">
               <h3 class="card-title">${item.name}</h3>
-              <p class="card-desc">${item.desc}</p>
+              <p class="card-desc">${item.desc || ""}</p>
               <div class="card-footer">
                 <span class="price">${formatRupiah(item.price)}</span>
                 ${qty === 0
-                  ? `<button class="btn-add" onclick="updateQty('${item.id}', 1, event)">+ Pilih</button>`
+                  ? `<button type="button" class="btn-add" onclick="updateQty('${item.id}', 1, event)">+ Pilih</button>`
                   : `<div class="qty-control">
-                      <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+                      <button type="button" class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
                       <span class="qty-val">${qty}</span>
-                      <button class="qty-btn" onclick="updateQty('${item.id}', 1, event)">+</button>
+                      <button type="button" class="qty-btn" onclick="updateQty('${item.id}', 1, event)">+</button>
                     </div>`
                 }
               </div>
@@ -1699,7 +1764,7 @@
     function filterMenu(category, btnEl) {
       currentFilter = category;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
       renderMenu();
     }
 
