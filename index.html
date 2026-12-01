@@ -6,21 +6,22 @@
   <title>PHOENIX DISSERT — Menu Tiramisu Sodok</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f3;
+      --bg: #fff8f1;
       --surface: #ffffff;
-      --primary: #4a2c2a;
-      --primary-light: #6d4340;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --text: #291d1b;
-      --muted: #786865;
-      --border: #efe5dc;
-      --wa: #25d366;
-      --wa-dark: #1ebe5d;
-      --shadow: 0 10px 25px -5px rgba(74, 44, 42, 0.08), 0 4px 10px -2px rgba(74, 44, 42, 0.04);
+      --primary: #7c1d1d;
+      --primary-dark: #450a0a;
+      --fire-orange: #f97316;
+      --fire-gold: #f59e0b;
+      --fire-red: #e11d48;
+      --text: #271515;
+      --muted: #6e5656;
+      --border: #fed7aa;
+      --wa: #22c55e;
+      --wa-dark: #16a34a;
+      --shadow: 0 12px 28px -6px rgba(234, 88, 12, 0.14), 0 4px 12px -2px rgba(153, 27, 27, 0.08);
     }
 
     * {
@@ -32,80 +33,185 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(254, 215, 170, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 90% 35%, rgba(254, 205, 211, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(254, 240, 138, 0.4) 0%, transparent 45%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 110px;
+      padding-bottom: 115px;
+      overflow-x: hidden;
     }
 
+    /* ================= HERO & PHOENIX ANIMATION ================= */
     .hero {
-      background: linear-gradient(135deg, #3e2220 0%, #5c3633 60%, #7c4a3a 100%);
+      background: linear-gradient(125deg, #2b070c 0%, #7f1d1d 35%, #c2410c 70%, #ea580c 100%);
+      background-size: 200% 200%;
+      animation: fireBgShift 8s ease infinite;
       color: #fff;
-      padding: 28px 20px 34px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
+      padding: 26px 20px 38px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 12px 28px rgba(62, 34, 32, 0.18);
+      box-shadow: 0 16px 36px rgba(153, 27, 27, 0.3);
     }
 
-    .hero::before {
-      content: "";
+    @keyframes fireBgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #ember-canvas {
       position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 150px;
-      height: 150px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 50%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Burung Phoenix Terbang Melintas */
+    .soaring-phoenix {
+      position: absolute;
+      top: 14px;
+      left: -130px;
+      width: 115px;
+      height: 85px;
+      pointer-events: none;
+      z-index: 2;
+      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.85));
+      animation: phoenixFlyAcross 11s linear infinite;
+    }
+
+    @keyframes phoenixFlyAcross {
+      0% {
+        transform: translate(-40px, 35px) rotate(-8deg) scale(0.85);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      35% {
+        transform: translate(35vw, -6px) rotate(4deg) scale(1);
+      }
+      65% {
+        transform: translate(72vw, 18px) rotate(-6deg) scale(0.95);
+      }
+      90% { opacity: 1; }
+      100% {
+        transform: translate(calc(100vw + 160px), -18px) rotate(-12deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Emblem Burung Phoenix Utama di Atas Judul */
+    .phoenix-emblem-wrap {
+      position: relative;
+      z-index: 3;
+      width: 96px;
+      height: 78px;
+      margin: 0 auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: phoenixHover 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.75));
+    }
+
+    @keyframes phoenixHover {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    .wing-left {
+      transform-origin: 48px 46px;
+      animation: flapLeft 1.1s ease-in-out infinite alternate;
+    }
+
+    .wing-right {
+      transform-origin: 52px 46px;
+      animation: flapRight 1.1s ease-in-out infinite alternate;
+    }
+
+    .phoenix-tail {
+      transform-origin: 50px 58px;
+      animation: tailSway 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotate(-10deg) scaleX(1); }
+      100% { transform: rotate(14deg) scaleX(0.92); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotate(10deg) scaleX(1); }
+      100% { transform: rotate(-14deg) scaleX(0.92); }
+    }
+
+    @keyframes tailSway {
+      0% { transform: rotate(-4deg) scaleY(0.97); }
+      100% { transform: rotate(4deg) scaleY(1.04); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
     }
 
     .badge-top {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.4px;
-      margin-bottom: 12px;
-      color: #fde68a;
+      margin-bottom: 10px;
+      color: #fef08a;
     }
 
     .hero h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Cinzel Decorative', serif;
       font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
       margin-bottom: 6px;
+      background: linear-gradient(to right, #ffffff 10%, #fde047 50%, #fed7aa 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
     }
 
     .hero p {
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.85);
-      max-width: 440px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 450px;
       margin: 0 auto 14px;
     }
 
     .store-meta {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
     }
 
     .store-meta span {
-      background: rgba(0, 0, 0, 0.2);
-      padding: 5px 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 13px;
       border-radius: 999px;
     }
 
+    /* ================= CONTAINER & FILTER ================= */
     .container {
       max-width: 960px;
       margin: 0 auto;
@@ -125,24 +231,30 @@
     }
 
     .filter-btn {
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #fed7aa;
       background: var(--surface);
       color: var(--muted);
       padding: 8px 16px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.06);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--fire-orange);
+      color: var(--primary);
     }
 
     .filter-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #b91c1c, #ea580c, #f59e0b);
       color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(74, 44, 42, 0.2);
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
     }
 
     .section-title {
@@ -153,17 +265,23 @@
     }
 
     .section-title h2 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      color: var(--primary);
+      background: linear-gradient(90deg, #7f1d1d, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .section-title span {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
+      font-size: 12px;
+      background: #ffedd5;
+      color: #c2410c;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
     }
 
+    /* ================= MENU CARDS ================= */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -179,24 +297,31 @@
 
     .card {
       background: var(--surface);
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 2px solid var(--card-border, #fed7aa);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: cardPop 0.45s ease backwards;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 34px -8px rgba(234, 88, 12, 0.24);
     }
 
     .card-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: #f3e9e1;
+      background: #fff1e6;
       overflow: hidden;
     }
 
@@ -205,24 +330,24 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s ease;
     }
 
     .card:hover .card-img-wrap img {
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
 
     .card-tag {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(62, 34, 32, 0.88);
-      backdrop-filter: blur(4px);
-      color: #fde68a;
+      background: var(--tag-bg, linear-gradient(135deg, #b91c1c, #ea580c));
+      color: #fff;
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
     }
 
     .card-body {
@@ -235,7 +360,7 @@
     .card-title {
       font-size: 15.5px;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--primary-dark);
       margin-bottom: 4px;
     }
 
@@ -258,34 +383,39 @@
     .price {
       font-size: 14.5px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-color, #ea580c);
     }
 
     .btn-add {
-      background: var(--primary);
+      background: var(--tag-bg, linear-gradient(135deg, #b91c1c, #ea580c));
       color: #fff;
       border: none;
       padding: 8px 13px;
       border-radius: 12px;
       font-family: inherit;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.22);
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .btn-add:active {
+      transform: scale(0.93);
     }
 
     .btn-add:hover {
-      background: var(--primary-light);
+      filter: brightness(1.08);
     }
 
     .qty-control {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--accent-soft);
+      background: #fff7ed;
       padding: 4px 8px;
       border-radius: 12px;
-      border: 1px solid #fcd34d;
+      border: 1.5px solid #fb923c;
     }
 
     .qty-btn {
@@ -293,7 +423,7 @@
       height: 24px;
       border-radius: 8px;
       border: none;
-      background: var(--primary);
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
       color: #fff;
       font-weight: 800;
       font-size: 14px;
@@ -308,25 +438,27 @@
       font-weight: 800;
       min-width: 16px;
       text-align: center;
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
+    /* ================= FLOATING CART BAR ================= */
     .cart-bar {
       position: fixed;
       bottom: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(120px);
+      transform: translateX(-50%) translateY(130px);
       width: calc(100% - 32px);
       max-width: 600px;
-      background: var(--primary);
+      background: linear-gradient(135deg, #450a0a 0%, #9a3412 60%, #c2410c 100%);
       color: #fff;
       padding: 14px 18px;
-      border-radius: 20px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(253, 224, 71, 0.45);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 14px 32px rgba(41, 29, 27, 0.35);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 16px 36px rgba(153, 27, 27, 0.42);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 90;
       cursor: pointer;
     }
@@ -338,17 +470,17 @@
     .cart-info small {
       display: block;
       font-size: 11.5px;
-      color: #fde68a;
-      font-weight: 600;
+      color: #fde047;
+      font-weight: 700;
     }
 
     .cart-info strong {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
     }
 
     .cart-cta {
-      background: var(--wa);
+      background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #fff;
       padding: 10px 16px;
       border-radius: 14px;
@@ -357,13 +489,21 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+      animation: pulseCta 2s infinite;
     }
 
+    @keyframes pulseCta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= CHECKOUT MODAL ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(25, 16, 14, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(39, 10, 10, 0.65);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -386,8 +526,9 @@
       background: var(--surface);
       width: 100%;
       max-width: 500px;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 3px solid var(--fire-orange);
       padding: 22px 20px 26px;
       max-height: 90vh;
       overflow-y: auto;
@@ -396,7 +537,8 @@
 
     @media (min-width: 600px) {
       .modal {
-        border-radius: 26px;
+        border-radius: 28px;
+        border: 2px solid #fed7aa;
       }
     }
 
@@ -411,7 +553,7 @@
       align-items: center;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid #ffedd5;
     }
 
     .modal-header h3 {
@@ -421,20 +563,20 @@
     }
 
     .close-btn {
-      background: var(--bg);
+      background: #ffedd5;
       border: none;
       width: 32px;
       height: 32px;
       border-radius: 50%;
       font-size: 18px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: #c2410c;
       cursor: pointer;
     }
 
     .order-summary {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
+      border: 1.5px solid #fed7aa;
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 16px;
@@ -446,7 +588,7 @@
       align-items: center;
       font-size: 13.5px;
       padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
+      border-bottom: 1px dashed #fdba74;
     }
 
     .order-item:last-child {
@@ -461,7 +603,7 @@
       color: var(--primary);
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1.5px solid var(--border);
+      border-top: 1.5px solid #fdba74;
     }
 
     .form-group {
@@ -489,23 +631,25 @@
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #fed7aa;
       font-family: inherit;
       font-size: 13.5px;
       color: var(--text);
       background: #fff;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: var(--accent);
+      border-color: var(--fire-orange);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
     }
 
     .btn-wa-submit {
       width: 100%;
-      background: var(--wa);
+      background: linear-gradient(135deg, #22c55e, #15803d);
       color: #fff;
       border: none;
       padding: 14px;
@@ -515,30 +659,108 @@
       font-weight: 800;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
-      transition: background 0.2s;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s, filter 0.2s;
     }
 
     .btn-wa-submit:hover {
-      background: var(--wa-dark);
+      filter: brightness(1.06);
+    }
+
+    /* Spark Burst saat Klik Pilih */
+    .click-spark {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+      animation: sparkFly 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Header dengan Animasi Burung Phoenix & Partikel Api -->
   <header class="hero">
-    <div class="badge-top">🍰 Tiramisu Sodok • Fresh Homemade</div>
-    <h1>PHOENIX DISSERT</h1>
-    <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian Tiramisu Sodok favoritmu di bawah ini!</p>
-    <div class="store-meta">
-      <span>📍 Batu Aji, Batam</span>
-      <span>📲 Order Cepat via WhatsApp</span>
+    <canvas id="ember-canvas"></canvas>
+
+    <!-- Burung Phoenix Terbang Melintas -->
+    <svg class="soaring-phoenix" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flyFire" x1="0" y1="0" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fef08a" />
+          <stop offset="50%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#dc2626" />
+        </linearGradient>
+      </defs>
+      <!-- Ekor Api -->
+      <path class="phoenix-tail" d="M38 52 C20 56, 8 48, 2 62 C16 60, 26 64, 36 58 C22 68, 10 72, 4 82 C20 76, 32 70, 44 60 Z" fill="url(#flyFire)" />
+      <!-- Sayap Belakang -->
+      <path class="wing-left" d="M55 44 C42 20, 22 10, 12 16 C24 26, 30 36, 44 46 Z" fill="#fb923c" />
+      <!-- Badan & Kepala -->
+      <path d="M40 54 C54 44, 74 38, 94 34 C100 32, 106 34, 110 38 C104 40, 99 42, 95 45 C82 52, 62 58, 40 54 Z" fill="url(#flyFire)" />
+      <!-- Jambul -->
+      <path d="M94 34 C88 26, 80 24, 75 26 C82 29, 87 32, 90 35 Z" fill="#fef08a" />
+      <!-- Sayap Depan -->
+      <path class="wing-right" d="M62 46 C50 18, 34 4, 18 6 C30 22, 38 36, 50 50 Z" fill="url(#flyFire)" />
+    </svg>
+
+    <div class="hero-content">
+      <!-- Emblem Burung Phoenix Utama -->
+      <div class="phoenix-emblem-wrap" aria-hidden="true">
+        <svg width="96" height="78" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="phoenixGrad" x1="50" y1="4" x2="50" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="45%" stop-color="#fb923c" />
+              <stop offset="100%" stop-color="#e11d48" />
+            </linearGradient>
+            <linearGradient id="wingGold" x1="10" y1="15" x2="90" y2="55" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="60%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#b91c1c" />
+            </linearGradient>
+          </defs>
+          <!-- Sayap Kiri -->
+          <g class="wing-left">
+            <path d="M47 45 C32 22, 12 12, 4 18 C12 28, 16 33, 8 34 C18 40, 26 42, 18 46 C28 49, 38 49, 46 48 Z" fill="url(#wingGold)" />
+          </g>
+          <!-- Sayap Kanan -->
+          <g class="wing-right">
+            <path d="M53 45 C68 22, 88 12, 96 18 C88 28, 84 33, 92 34 C82 40, 74 42, 82 46 C72 49, 62 49, 54 48 Z" fill="url(#wingGold)" />
+          </g>
+          <!-- Ekor Phoenix -->
+          <g class="phoenix-tail">
+            <path d="M46 54 C42 66, 36 74, 34 80 C41 75, 45 68, 48 60 L50 82 L52 60 C55 68, 59 75, 66 80 C64 74, 58 66, 54 54 Z" fill="url(#phoenixGrad)" />
+          </g>
+          <!-- Badan, Leher & Jambul Api -->
+          <path d="M50 10 C47 16, 48 21, 50 24 C52 21, 53 16, 50 10 Z" fill="#fef08a" />
+          <path d="M45 14 C44 19, 46 23, 48 25 C47 21, 46 17, 45 14 Z" fill="#fde047" />
+          <path d="M55 14 C56 19, 54 23, 52 25 C53 21, 54 17, 55 14 Z" fill="#fde047" />
+          <path d="M50 23 C45 27, 44 35, 46 44 C47 50, 48 55, 50 58 C52 55, 53 50, 54 44 C56 35, 55 27, 50 23 Z" fill="url(#phoenixGrad)" />
+        </svg>
+      </div>
+
+      <div class="badge-top">🔥 Tiramisu Sodok • Fresh Homemade</div>
+      <h1>PHOENIX DISSERT</h1>
+      <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
+      <div class="store-meta">
+        <span>📍 Batu Aji, Batam</span>
+        <span>📲 Order Cepat via WhatsApp</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- Filter Kategori -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterMenu('all', this)">Semua Varian (6)</button>
+      <button class="filter-btn active" onclick="filterMenu('all', this)">✨ Semua Varian (6)</button>
       <button class="filter-btn" onclick="filterMenu('bestseller', this)">🔥 Best Seller</button>
       <button class="filter-btn" onclick="filterMenu('fruity', this)">🍓 Segar & Buah</button>
       <button class="filter-btn" onclick="filterMenu('classic', this)">🍫 Cokelat & Biskuit</button>
@@ -549,9 +771,11 @@
       <span id="menu-count">6 Menu Tersedia</span>
     </div>
 
+    <!-- Grid Menu -->
     <section class="menu-grid" id="menu-grid"></section>
   </main>
 
+  <!-- Floating Cart Bar -->
   <div class="cart-bar" id="cart-bar" onclick="openModal()">
     <div class="cart-info">
       <small id="cart-qty-text">0 Box dipilih</small>
@@ -562,10 +786,11 @@
     </div>
   </div>
 
+  <!-- Modal Checkout -->
   <div class="modal-backdrop" id="checkout-modal" onclick="closeModalOnOutside(event)">
     <div class="modal">
       <div class="modal-header">
-        <h3>Konfirmasi Pesanan</h3>
+        <h3>🔥 Konfirmasi Pesanan</h3>
         <button class="close-btn" onclick="closeModal()">×</button>
       </div>
 
@@ -613,8 +838,11 @@
   </div>
 
   <script>
+    // ==========================================
+    // PENGATURAN TOKO & DAFTAR MENU
+    // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
-    const WHATSAPP_NUMBER = "628986096048";
+    const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
 
     const MENU_ITEMS = [
       {
@@ -622,9 +850,12 @@
         name: "Matcha Micu",
         price: 25000,
         category: "bestseller",
-        tag: "Best Seller",
+        tag: "🍵 Best Seller",
+        tagBg: "linear-gradient(135deg, #15803d, #22c55e)",
+        accentColor: "#15803d",
+        borderColor: "#bbf7d0",
         image: "VEGA_1796130990007.jpg",
-        fallbackColor: "#789f43",
+        fallbackColor: "#16a34a",
         desc: "Lapisan krim tiramisu lumer dengan taburan bubuk matcha Jepang premium yang harum."
       },
       {
@@ -632,9 +863,12 @@
         name: "Cookies & Cream",
         price: 25000,
         category: "classic",
-        tag: "Favorit",
+        tag: "🍪 Favorit",
+        tagBg: "linear-gradient(135deg, #3730a3, #6366f1)",
+        accentColor: "#4338ca",
+        borderColor: "#c7d2fe",
         image: "VEGA_1796130922846.jpg",
-        fallbackColor: "#3f3835",
+        fallbackColor: "#4338ca",
         desc: "Krim lembut creamy berpadu remahan biskuit cokelat hitam renyah yang manis pas."
       },
       {
@@ -642,9 +876,12 @@
         name: "Biscoff Lotus",
         price: 25000,
         category: "bestseller",
-        tag: "Premium",
+        tag: "✨ Premium",
+        tagBg: "linear-gradient(135deg, #b45309, #f59e0b)",
+        accentColor: "#b45309",
+        borderColor: "#fde68a",
         image: "VEGA_1796130919608.jpg",
-        fallbackColor: "#b86b28",
+        fallbackColor: "#d97706",
         desc: "Perpaduan krim lembut dengan remahan karamel Lotus Biscoff dan biskuit utuh di atasnya."
       },
       {
@@ -652,9 +889,12 @@
         name: "Classic Choco",
         price: 25000,
         category: "classic",
-        tag: "Klasik",
+        tag: "🍫 Klasik",
+        tagBg: "linear-gradient(135deg, #7c2d12, #c2410c)",
+        accentColor: "#9a3412",
+        borderColor: "#fed7aa",
         image: "VEGA_1796130917066.jpg",
-        fallbackColor: "#5c3324",
+        fallbackColor: "#9a3412",
         desc: "Rasa autentik tiramisu klasik dengan krim lembut dan taburan bubuk kakao pekat."
       },
       {
@@ -662,9 +902,12 @@
         name: "Stroberi Misu",
         price: 25000,
         category: "fruity",
-        tag: "Fresh Fruit",
+        tag: "🍓 Fresh Fruit",
+        tagBg: "linear-gradient(135deg, #be123c, #f43f5e)",
+        accentColor: "#be123c",
+        borderColor: "#fecdd3",
         image: "VEGA_1796130913335.jpg",
-        fallbackColor: "#c8323b",
+        fallbackColor: "#e11d48",
         desc: "Krim manis lembut berpadu selai stroberi segar dan topping buah stroberi utuh."
       },
       {
@@ -672,9 +915,12 @@
         name: "Creamy Mango",
         price: 25000,
         category: "fruity",
-        tag: "Segar",
+        tag: "🥭 Segar",
+        tagBg: "linear-gradient(135deg, #d97706, #fbbf24)",
+        accentColor: "#d97706",
+        borderColor: "#fef08a",
         image: "VEGA_1796130910372.jpg",
-        fallbackColor: "#e59a10",
+        fallbackColor: "#f59e0b",
         desc: "Potongan buah mangga manis melimpah di atas lapisan krim tiramisu dingin yang segar."
       }
     ];
@@ -690,9 +936,28 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
         <rect width="100%" height="100%" fill="${bgColor}"/>
         <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">${title}</text>
-        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="16">${STORE_NAME}</text>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="16">${STORE_NAME}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Efek percikan warna saat tombol ditekan
+    function spawnSparks(e) {
+      if (!e || !e.clientX) return;
+      const colors = ["#fde047", "#f97316", "#f43f5e", "#22c55e", "#fbbf24"];
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement("span");
+        spark.className = "click-spark";
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 28 + Math.random() * 24;
+        spark.style.left = `${e.clientX}px`;
+        spark.style.top = `${e.clientY}px`;
+        spark.style.background = colors[i % colors.length];
+        spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 650);
+      }
     }
 
     function renderMenu() {
@@ -703,12 +968,12 @@
 
       document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
 
-      grid.innerHTML = filtered.map(item => {
+      grid.innerHTML = filtered.map((item, idx) => {
         const qty = cart[item.id] || 0;
         const fallback = createFallbackSVG(item.name, item.fallbackColor);
 
         return `
-          <article class="card">
+          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg: ${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay: ${idx * 0.06}s;">
             <div class="card-img-wrap">
               <span class="card-tag">${item.tag}</span>
               <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';" />
@@ -719,11 +984,11 @@
               <div class="card-footer">
                 <span class="price">${formatRupiah(item.price)}</span>
                 ${qty === 0
-                  ? `<button class="btn-add" onclick="updateQty('${item.id}', 1)">+ Pilih</button>`
+                  ? `<button class="btn-add" onclick="updateQty('${item.id}', 1, event)">+ Pilih</button>`
                   : `<div class="qty-control">
                       <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
                       <span class="qty-val">${qty}</span>
-                      <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                      <button class="qty-btn" onclick="updateQty('${item.id}', 1, event)">+</button>
                     </div>`
                 }
               </div>
@@ -740,7 +1005,8 @@
       renderMenu();
     }
 
-    function updateQty(id, delta) {
+    function updateQty(id, delta, event) {
+      if (delta > 0 && event) spawnSparks(event);
       const next = (cart[id] || 0) + delta;
       if (next <= 0) {
         delete cart[id];
@@ -825,7 +1091,7 @@
         .map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.subtotal)}`)
         .join("\n");
 
-      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🍰\n\n`;
+      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n\n`;
       message += `*Detail Pesanan:*\n${itemLines}\n\n`;
       message += `*Total:* ${formatRupiah(totalPrice)}\n`;
       message += `-------------------------\n`;
@@ -841,6 +1107,62 @@
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank");
     }
+
+    // ==========================================
+    // ANIMASI PARTIKEL BARA API PHOENIX (CANVAS)
+    // ==========================================
+    (function initEmbers() {
+      const canvas = document.getElementById("ember-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+      }
+
+      function createParticles() {
+        particles = Array.from({ length: 28 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.8,
+          vy: 0.4 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.6,
+          alpha: 0.35 + Math.random() * 0.65,
+          color: Math.random() > 0.4 ? "#fde047" : "#fb923c"
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y -= p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.03) * 0.3;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      animate();
+    })();
 
     renderMenu();
   </script>
