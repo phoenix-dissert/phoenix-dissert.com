@@ -593,11 +593,23 @@
       border-bottom: none;
     }
 
+    .order-shipping-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #9a3412;
+      padding: 7px 0 2px;
+      margin-top: 4px;
+      border-top: 1px dashed #fdba74;
+    }
+
     .order-total {
       display: flex;
       justify-content: space-between;
       font-weight: 800;
-      font-size: 15.5px;
+      font-size: 16px;
       color: var(--primary);
       margin-top: 8px;
       padding-top: 8px;
@@ -643,6 +655,54 @@
     .form-group textarea:focus {
       border-color: var(--fire-orange);
       box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    /* ================= PILIHAN WILAYAH ONGKIR ================= */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .zone-option {
+      border: 1.5px solid #fed7aa;
+      background: #fff;
+      border-radius: 13px;
+      padding: 10px 10px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .zone-option .zone-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .zone-option .zone-fee {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ea580c;
+      background: #ffedd5;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .zone-option.active {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: var(--fire-orange);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.18);
+    }
+
+    .zone-option.active .zone-fee {
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
+      color: #fff;
     }
 
     /* ================= PILIHAN PEMBAYARAN & QRIS CARD ================= */
@@ -714,31 +774,36 @@
       color: var(--primary-dark);
     }
 
+    .qris-submerchant {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #9a3412;
+      margin-top: 1px;
+    }
+
     .qris-amount {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: #ea580c;
-      margin: 2px 0 10px;
+      margin: 4px 0 10px;
     }
 
     .qris-img-frame {
-      width: 195px;
-      height: 195px;
+      width: 100%;
+      max-width: 260px;
       margin: 0 auto 10px;
-      padding: 8px;
+      padding: 6px;
       background: #fff;
       border-radius: 16px;
       border: 1.5px solid #fed7aa;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
     }
 
     .qris-img-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      height: auto;
+      display: block;
       border-radius: 10px;
     }
 
@@ -752,7 +817,7 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 800;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 10px;
       margin-bottom: 8px;
       box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
@@ -858,7 +923,7 @@
       <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
       <div class="store-meta">
         <span>📍 Batu Aji, Batam</span>
-        <span>📲 Order & QRIS Instan</span>
+        <span>🛵 Ongkir mulai Rp 10.000</span>
       </div>
     </div>
   </header>
@@ -916,10 +981,25 @@
 
         <div class="form-group">
           <label for="order-type">Metode Pengambilan *</label>
-          <select id="order-type">
+          <select id="order-type" onchange="handleOrderTypeChange()">
             <option value="Delivery / Kurir">Delivery / Kurir</option>
-            <option value="Ambil di Tempat">Ambil di Tempat</option>
+            <option value="Ambil di Tempat">Ambil di Tempat (Tanpa Ongkir)</option>
           </select>
+        </div>
+
+        <!-- Pilihan Wilayah Ongkir -->
+        <div class="form-group" id="shipping-zone-group">
+          <label>Wilayah Pengiriman (Ongkir) *</label>
+          <div class="zone-grid">
+            <button type="button" class="zone-option active" onclick="selectZone('Wilayah Batu Aji & Sekitarnya', 10000, this)">
+              <span class="zone-name">📍 Batu Aji & Sekitarnya</span>
+              <span class="zone-fee">+ Rp 10.000</span>
+            </button>
+            <button type="button" class="zone-option" onclick="selectZone('Di Luar Batu Aji & Sekitarnya', 20000, this)">
+              <span class="zone-name">🛵 Luar Batu Aji & Sekitarnya</span>
+              <span class="zone-fee">+ Rp 20.000</span>
+            </button>
+          </div>
         </div>
 
         <!-- Menu Metode Pembayaran & QR -->
@@ -944,15 +1024,16 @@
           <div class="qris-box" id="qris-panel">
             <div class="qris-header">SCAN QRIS PEMBAYARAN</div>
             <div class="qris-merchant">PHOENIX DISSERT</div>
+            <div class="qris-submerchant">Merchant QRIS: Gabin Ice Cream Bata...</div>
             <div class="qris-amount" id="qris-amount">Rp 0</div>
             <div class="qris-img-frame">
-              <img id="qris-img" src="qris.jpg" alt="Kode QR Pembayaran PHOENIX DISSERT" />
+              <img id="qris-img" src="21224.jpg" alt="Kode QRIS Pembayaran PHOENIX DISSERT" />
             </div>
-            <a id="download-qr-btn" href="qris.jpg" download="QRIS-PHOENIX-DISSERT.jpg" class="btn-save-qr">
-              ⬇️ Simpan Kode QR
+            <a id="download-qr-btn" href="21224.jpg" download="QRIS-PHOENIX-DISSERT.jpg" class="btn-save-qr">
+              ⬇️ Simpan Kode QRIS
             </a>
             <p class="qris-note">
-              Scan kode QR di atas menggunakan GoPay, DANA, OVO, ShopeePay, atau Mobile Banking sesuai total tagihan, lalu kirim bukti bayar di WhatsApp.
+              Scan kode QRIS di atas lewat GoPay, DANA, OVO, ShopeePay, atau Mobile Banking sesuai total tagihan (sudah termasuk ongkir), lalu lampirkan bukti transfer di WhatsApp.
             </p>
           </div>
         </div>
@@ -975,7 +1056,6 @@
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
     const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
-    const QR_IMAGE_FILE = "qris.jpg"; // Upload foto QRIS Anda di GitHub dengan nama qris.jpg
 
     const MENU_ITEMS = [
       {
@@ -1061,6 +1141,8 @@
     let cart = {};
     let currentFilter = "all";
     let selectedPayment = "QRIS / Scan QR";
+    let selectedZoneName = "Wilayah Batu Aji & Sekitarnya";
+    let selectedShippingCost = 10000;
 
     function formatRupiah(angka) {
       return "Rp " + angka.toLocaleString("id-ID");
@@ -1075,10 +1157,13 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Fallback SVG QR jika file qris.jpg belum diunggah ke GitHub
-    (function setupQrFallback() {
+    // Loader QRIS (21224.jpg -> qris.jpg -> QRIS.jpg)
+    (function setupQrLoader() {
       const qrImg = document.getElementById("qris-img");
       const dlBtn = document.getElementById("download-qr-btn");
+      const candidates = ["21224.jpg", "qris.jpg", "QRIS.jpg", "qris.png"];
+      let idx = 0;
+
       const fallbackQrSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
         <rect width="240" height="240" fill="#ffffff"/>
         <rect x="16" y="16" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
@@ -1088,19 +1173,44 @@
         <rect x="16" y="168" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
         <rect x="30" y="182" width="28" height="28" rx="3" fill="#1e1b18"/>
         <path d="M92 20h16v16H92zm32 0h16v32h-16zm-32 32h16v16H92zM20 92h32v16H20zm48 0h16v32H68zm32 16h40v16h-40zm56-16h16v32h-16zm32 0h32v16h-32zM92 140h16v32H92zm32 16h32v16h-32zm48-16h16v48h-16zm32 32h16v32h-16zm-112 32h48v16H92zm64 0h16v16h-16z" fill="#1e1b18"/>
-        <rect x="74" y="102" width="92" height="36" rx="8" fill="#dc2626"/>
-        <text x="120" y="118" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">QRIS</text>
-        <text x="120" y="131" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="8" font-weight="bold">PHOENIX DISSERT</text>
+        <rect x="64" y="98" width="112" height="44" rx="8" fill="#dc2626"/>
+        <text x="120" y="117" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold">UPLOAD FILE QRIS</text>
+        <text x="120" y="131" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="9" font-weight="bold">21224.jpg / qris.jpg</text>
       </svg>`;
       const fallbackUri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackQrSvg);
 
       qrImg.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackUri;
-        dlBtn.href = fallbackUri;
-        dlBtn.download = "QRIS-PHOENIX-DISSERT.svg";
+        idx++;
+        if (idx < candidates.length) {
+          qrImg.src = candidates[idx];
+          dlBtn.href = candidates[idx];
+        } else {
+          qrImg.onerror = null;
+          qrImg.src = fallbackUri;
+          dlBtn.href = fallbackUri;
+          dlBtn.download = "QRIS-PHOENIX-DISSERT.svg";
+        }
       };
     })();
+
+    function selectZone(zoneName, cost, btnEl) {
+      selectedZoneName = zoneName;
+      selectedShippingCost = cost;
+      document.querySelectorAll(".zone-option").forEach(btn => btn.classList.remove("active"));
+      btnEl.classList.add("active");
+      updateOrderSummary();
+    }
+
+    function handleOrderTypeChange() {
+      const orderType = document.getElementById("order-type").value;
+      const zoneGroup = document.getElementById("shipping-zone-group");
+      if (orderType === "Delivery / Kurir") {
+        zoneGroup.style.display = "block";
+      } else {
+        zoneGroup.style.display = "none";
+      }
+      updateOrderSummary();
+    }
 
     function selectPayment(method, btnEl) {
       selectedPayment = method;
@@ -1192,7 +1302,7 @@
 
     function getCartSummary() {
       let totalQty = 0;
-      let totalPrice = 0;
+      let subtotalMenu = 0;
       const items = [];
 
       for (const item of MENU_ITEMS) {
@@ -1200,28 +1310,34 @@
         if (qty > 0) {
           const subtotal = qty * item.price;
           totalQty += qty;
-          totalPrice += subtotal;
+          subtotalMenu += subtotal;
           items.push({ ...item, qty, subtotal });
         }
       }
-      return { items, totalQty, totalPrice };
+
+      const orderTypeEl = document.getElementById("order-type");
+      const isDelivery = !orderTypeEl || orderTypeEl.value === "Delivery / Kurir";
+      const shippingCost = isDelivery ? selectedShippingCost : 0;
+      const grandTotal = subtotalMenu + shippingCost;
+
+      return { items, totalQty, subtotalMenu, isDelivery, shippingCost, grandTotal };
     }
 
     function updateCartBar() {
-      const { totalQty, totalPrice } = getCartSummary();
+      const { totalQty, subtotalMenu } = getCartSummary();
       const bar = document.getElementById("cart-bar");
 
       if (totalQty > 0) {
         document.getElementById("cart-qty-text").textContent = `${totalQty} Box dipilih`;
-        document.getElementById("cart-total-text").textContent = formatRupiah(totalPrice);
+        document.getElementById("cart-total-text").textContent = formatRupiah(subtotalMenu);
         bar.classList.add("show");
       } else {
         bar.classList.remove("show");
       }
     }
 
-    function openModal() {
-      const { items, totalPrice } = getCartSummary();
+    function updateOrderSummary() {
+      const { items, isDelivery, shippingCost, grandTotal } = getCartSummary();
       if (items.length === 0) return;
 
       const summaryEl = document.getElementById("modal-items");
@@ -1232,13 +1348,23 @@
             <span>${formatRupiah(i.subtotal)}</span>
           </div>
         `).join("")}
+        <div class="order-shipping-row">
+          <span>${isDelivery ? `Ongkir (${selectedZoneName})` : "Ongkir (Ambil di Tempat)"}</span>
+          <span>${isDelivery ? formatRupiah(shippingCost) : "Rp 0"}</span>
+        </div>
         <div class="order-total">
           <span>Total Pembayaran</span>
-          <span>${formatRupiah(totalPrice)}</span>
+          <span>${formatRupiah(grandTotal)}</span>
         </div>
       `;
 
-      document.getElementById("qris-amount").textContent = formatRupiah(totalPrice);
+      document.getElementById("qris-amount").textContent = formatRupiah(grandTotal);
+    }
+
+    function openModal() {
+      const { items } = getCartSummary();
+      if (items.length === 0) return;
+      updateOrderSummary();
       document.getElementById("checkout-modal").classList.add("open");
     }
 
@@ -1252,7 +1378,7 @@
 
     function sendToWhatsApp(e) {
       e.preventDefault();
-      const { items, totalPrice } = getCartSummary();
+      const { items, subtotalMenu, isDelivery, shippingCost, grandTotal } = getCartSummary();
       if (items.length === 0) return;
 
       const name = document.getElementById("cust-name").value.trim();
@@ -1266,17 +1392,26 @@
 
       let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n\n`;
       message += `*Detail Pesanan:*\n${itemLines}\n\n`;
-      message += `*Total:* ${formatRupiah(totalPrice)}\n`;
+      message += `*Subtotal Menu:* ${formatRupiah(subtotalMenu)}\n`;
+      if (isDelivery) {
+        message += `*Ongkir (${selectedZoneName}):* ${formatRupiah(shippingCost)}\n`;
+      } else {
+        message += `*Ongkir:* Rp 0 (Ambil di Tempat)\n`;
+      }
+      message += `*Total Pembayaran:* ${formatRupiah(grandTotal)}\n`;
       message += `-------------------------\n`;
       message += `*Nama:* ${name}\n`;
       message += `*Alamat Lengkap:* ${address}\n`;
       message += `*Pengambilan:* ${orderType}\n`;
+      if (isDelivery) {
+        message += `*Wilayah Ongkir:* ${selectedZoneName}\n`;
+      }
       message += `*Pembayaran:* ${selectedPayment}\n`;
       if (note) {
         message += `*Catatan:* ${note}\n`;
       }
       if (selectedPayment === "QRIS / Scan QR") {
-        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* di chat ini ya Kak. 🙏`;
+        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* sebesar *${formatRupiah(grandTotal)}* di chat ini ya Kak. 🙏`;
       } else {
         message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
       }
