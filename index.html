@@ -476,6 +476,13 @@
       margin-bottom: 5px;
     }
 
+    .form-hint {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     .form-group input,
     .form-group select,
     .form-group textarea {
@@ -571,16 +578,17 @@
         </div>
 
         <div class="form-group">
-          <label for="order-type">Metode Pengambilan *</label>
-          <select id="order-type" onchange="toggleAddress()">
-            <option value="Ambil di Tempat">Ambil di Tempat</option>
-            <option value="Delivery / Kurir">Delivery / Kurir</option>
-          </select>
+          <label for="cust-address">Alamat Lengkap *</label>
+          <textarea id="cust-address" rows="2" placeholder="Tulis nama jalan, nomor rumah, blok/perumahan, kelurahan, dan patokan lokasi..." required></textarea>
+          <span class="form-hint">Wajib diisi lengkap agar memudahkan pengiriman atau pendataan pesanan.</span>
         </div>
 
-        <div class="form-group" id="address-group" style="display: none;">
-          <label for="cust-address">Alamat Lengkap / Patokan *</label>
-          <textarea id="cust-address" rows="2" placeholder="Tulis alamat pengiriman atau shareloc di WA"></textarea>
+        <div class="form-group">
+          <label for="order-type">Metode Pengambilan *</label>
+          <select id="order-type">
+            <option value="Delivery / Kurir">Delivery / Kurir</option>
+            <option value="Ambil di Tempat">Ambil di Tempat</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -802,27 +810,14 @@
       if (e.target.id === "checkout-modal") closeModal();
     }
 
-    function toggleAddress() {
-      const type = document.getElementById("order-type").value;
-      const addrGroup = document.getElementById("address-group");
-      const addrInput = document.getElementById("cust-address");
-      if (type === "Delivery / Kurir") {
-        addrGroup.style.display = "block";
-        addrInput.required = true;
-      } else {
-        addrGroup.style.display = "none";
-        addrInput.required = false;
-      }
-    }
-
     function sendToWhatsApp(e) {
       e.preventDefault();
       const { items, totalPrice } = getCartSummary();
       if (items.length === 0) return;
 
       const name = document.getElementById("cust-name").value.trim();
-      const orderType = document.getElementById("order-type").value;
       const address = document.getElementById("cust-address").value.trim();
+      const orderType = document.getElementById("order-type").value;
       const payment = document.getElementById("payment-method").value;
       const note = document.getElementById("cust-note").value.trim();
 
@@ -835,10 +830,8 @@
       message += `*Total:* ${formatRupiah(totalPrice)}\n`;
       message += `-------------------------\n`;
       message += `*Nama:* ${name}\n`;
+      message += `*Alamat Lengkap:* ${address}\n`;
       message += `*Pengambilan:* ${orderType}\n`;
-      if (orderType === "Delivery / Kurir" && address) {
-        message += `*Alamat:* ${address}\n`;
-      }
       message += `*Pembayaran:* ${payment}\n`;
       if (note) {
         message += `*Catatan:* ${note}\n`;
