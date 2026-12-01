@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Library Pembaca & Pembuat QRIS Dinamis -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
   <style>
     :root {
       --bg: #fff8f1;
@@ -527,7 +530,7 @@
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
       border-top: 3px solid var(--fire-orange);
-      padding: 22px 20px 26px;
+      padding: 20px 20px 26px;
       max-height: 92vh;
       overflow-y: auto;
       animation: slideUp 0.25s ease;
@@ -549,7 +552,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1.5px solid #ffedd5;
     }
@@ -585,7 +588,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13.5px;
-      padding: 5px 0;
+      padding: 4px 0;
       border-bottom: 1px dashed #fdba74;
     }
 
@@ -598,9 +601,9 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: #9a3412;
-      padding: 7px 0 2px;
+      padding: 6px 0 2px;
       margin-top: 4px;
       border-top: 1px dashed #fdba74;
     }
@@ -611,8 +614,8 @@
       font-weight: 800;
       font-size: 16px;
       color: var(--primary);
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 7px;
+      padding-top: 7px;
       border-top: 1.5px solid #fdba74;
     }
 
@@ -681,7 +684,7 @@
       font-weight: 800;
       color: var(--primary-dark);
       line-height: 1.3;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .zone-option .zone-fee {
@@ -690,14 +693,14 @@
       font-weight: 800;
       color: #ea580c;
       background: #ffedd5;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
     .zone-option.active {
       background: linear-gradient(135deg, #fff7ed, #ffedd5);
       border-color: var(--fire-orange);
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.18);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
     }
 
     .zone-option.active .zone-fee {
@@ -705,7 +708,7 @@
       color: #fff;
     }
 
-    /* ================= PILIHAN PEMBAYARAN & QRIS CARD ================= */
+    /* ================= PILIHAN PEMBAYARAN & QRIS DINAMIS ================= */
     .payment-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -768,6 +771,18 @@
       margin-bottom: 6px;
     }
 
+    .qris-auto-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
     .qris-merchant {
       font-size: 14px;
       font-weight: 800;
@@ -782,7 +797,7 @@
     }
 
     .qris-amount {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       color: #ea580c;
       margin: 4px 0 10px;
@@ -790,9 +805,9 @@
 
     .qris-img-frame {
       width: 100%;
-      max-width: 260px;
+      max-width: 245px;
       margin: 0 auto 10px;
-      padding: 6px;
+      padding: 10px;
       background: #fff;
       border-radius: 16px;
       border: 1.5px solid #fed7aa;
@@ -804,7 +819,7 @@
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     .btn-save-qr {
@@ -923,7 +938,7 @@
       <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
       <div class="store-meta">
         <span>📍 Batu Aji, Batam</span>
-        <span>🛵 Ongkir mulai Rp 10.000</span>
+        <span>🛵 Ongkir Rp 10k / Rp 20k</span>
       </div>
     </div>
   </header>
@@ -969,17 +984,6 @@
 
       <form id="order-form" onsubmit="sendToWhatsApp(event)">
         <div class="form-group">
-          <label for="cust-name">Nama Pemesan *</label>
-          <input type="text" id="cust-name" placeholder="Contoh: Rina" required />
-        </div>
-
-        <div class="form-group">
-          <label for="cust-address">Alamat Lengkap *</label>
-          <textarea id="cust-address" rows="2" placeholder="Tulis nama jalan, nomor rumah, blok/perumahan, kelurahan, dan patokan lokasi..." required></textarea>
-          <span class="form-hint">Wajib diisi lengkap agar memudahkan pengiriman atau pendataan pesanan.</span>
-        </div>
-
-        <div class="form-group">
           <label for="order-type">Metode Pengambilan *</label>
           <select id="order-type" onchange="handleOrderTypeChange()">
             <option value="Delivery / Kurir">Delivery / Kurir</option>
@@ -987,22 +991,33 @@
           </select>
         </div>
 
-        <!-- Pilihan Wilayah Ongkir -->
+        <!-- Pilihan Wilayah Ongkir Langsung Terlihat di Atas -->
         <div class="form-group" id="shipping-zone-group">
-          <label>Wilayah Pengiriman (Ongkir) *</label>
+          <label>Pilih Wilayah Pengiriman (Ongkir) *</label>
           <div class="zone-grid">
-            <button type="button" class="zone-option active" onclick="selectZone('Wilayah Batu Aji & Sekitarnya', 10000, this)">
+            <button type="button" id="zone-btn-batuaji" class="zone-option active" onclick="selectZone('Wilayah Batu Aji & Sekitarnya', 10000, this, true)">
               <span class="zone-name">📍 Batu Aji & Sekitarnya</span>
               <span class="zone-fee">+ Rp 10.000</span>
             </button>
-            <button type="button" class="zone-option" onclick="selectZone('Di Luar Batu Aji & Sekitarnya', 20000, this)">
+            <button type="button" id="zone-btn-luar" class="zone-option" onclick="selectZone('Di Luar Batu Aji & Sekitarnya', 20000, this, true)">
               <span class="zone-name">🛵 Luar Batu Aji & Sekitarnya</span>
               <span class="zone-fee">+ Rp 20.000</span>
             </button>
           </div>
         </div>
 
-        <!-- Menu Metode Pembayaran & QR -->
+        <div class="form-group">
+          <label for="cust-name">Nama Pemesan *</label>
+          <input type="text" id="cust-name" placeholder="Contoh: Rina" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cust-address">Alamat Lengkap *</label>
+          <textarea id="cust-address" rows="2" oninput="autoDetectZone()" placeholder="Tulis nama jalan, nomor rumah, blok/perumahan, kecamatan (misal: Batam Center, Nagoya, Sagulung)..." required></textarea>
+          <span class="form-hint">Ongkir otomatis menyesuaikan jika kecamatan ditulis di alamat (misal: Batam Center = Rp 20.000).</span>
+        </div>
+
+        <!-- Menu Metode Pembayaran & QR Dinamis -->
         <div class="form-group">
           <label>Metode Pembayaran *</label>
           <div class="payment-grid">
@@ -1020,20 +1035,21 @@
             </button>
           </div>
 
-          <!-- Panel Pembayaran QR -->
+          <!-- Panel Pembayaran QRIS Dinamis -->
           <div class="qris-box" id="qris-panel">
             <div class="qris-header">SCAN QRIS PEMBAYARAN</div>
+            <div id="qris-dynamic-status" class="qris-auto-badge">✅ Nominal Otomatis Terisi di Aplikasi</div>
             <div class="qris-merchant">PHOENIX DISSERT</div>
-            <div class="qris-submerchant">Merchant QRIS: Gabin Ice Cream Bata...</div>
+            <div class="qris-submerchant">Merchant QRIS: Gabin Ice Cream Batam (NMID: ID1026626974202)</div>
             <div class="qris-amount" id="qris-amount">Rp 0</div>
             <div class="qris-img-frame">
-              <img id="qris-img" src="21224.jpg" alt="Kode QRIS Pembayaran PHOENIX DISSERT" />
+              <img id="qris-img" src="21224.jpg" alt="Kode QRIS Dinamis PHOENIX DISSERT" />
             </div>
-            <a id="download-qr-btn" href="21224.jpg" download="QRIS-PHOENIX-DISSERT.jpg" class="btn-save-qr">
-              ⬇️ Simpan Kode QRIS
+            <a id="download-qr-btn" href="21224.jpg" download="QRIS-PHOENIX-DISSERT.png" class="btn-save-qr">
+              ⬇️ Simpan QRIS (<span id="btn-qr-amount">Rp 0</span>)
             </a>
             <p class="qris-note">
-              Scan kode QRIS di atas lewat GoPay, DANA, OVO, ShopeePay, atau Mobile Banking sesuai total tagihan (sudah termasuk ongkir), lalu lampirkan bukti transfer di WhatsApp.
+              Scan kode QRIS di atas dengan <strong>GoPay, DANA, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal tagihan otomatis muncul di aplikasi pembayaranmu!
             </p>
           </div>
         </div>
@@ -1056,6 +1072,10 @@
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
     const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
+
+    // Opsional: Jika ingin menempel string mentah QRIS statis secara langsung, isi di sini.
+    // Jika dibiarkan kosong (""), sistem otomatis membaca dan mengonversi file 21224.jpg / qris.jpg!
+    const MANUAL_STATIC_QRIS = "";
 
     const MENU_ITEMS = [
       {
@@ -1143,6 +1163,9 @@
     let selectedPayment = "QRIS / Scan QR";
     let selectedZoneName = "Wilayah Batu Aji & Sekitarnya";
     let selectedShippingCost = 10000;
+    let manualZoneOverride = false;
+    let cachedStaticQris = MANUAL_STATIC_QRIS || "";
+    let resolvedStaticQrFile = "21224.jpg";
 
     function formatRupiah(angka) {
       return "Rp " + angka.toLocaleString("id-ID");
@@ -1157,48 +1180,285 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Loader QRIS (21224.jpg -> qris.jpg -> QRIS.jpg)
-    (function setupQrLoader() {
+    // ==========================================
+    // KONVERTER QRIS STATIS -> QRIS DINAMIS (NOMINAL OTOMATIS)
+    // ==========================================
+    function crc16ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= (str.charCodeAt(i) & 0xFF) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function parseEmvTags(payload) {
+      const tags = [];
+      let i = 0;
+      while (i + 4 <= payload.length) {
+        const tag = payload.substring(i, i + 2);
+        const len = parseInt(payload.substring(i + 2, i + 4), 10);
+        if (isNaN(len) || i + 4 + len > payload.length) break;
+        const value = payload.substring(i + 4, i + 4 + len);
+        tags.push({ tag, value });
+        i += 4 + len;
+      }
+      return tags;
+    }
+
+    function buildDynamicQrisPayload(staticPayload, amount) {
+      if (!staticPayload || !staticPayload.startsWith("000201")) return null;
+      const tags = parseEmvTags(staticPayload.trim());
+      if (tags.length < 4) return null;
+
+      const amountStr = String(Math.round(amount));
+      const amountTag = "54" + String(amountStr.length).padStart(2, "0") + amountStr;
+
+      let out = "";
+      let amountInserted = false;
+
+      for (const item of tags) {
+        if (item.tag === "63") continue; // CRC akan dihitung ulang di akhir
+        if (item.tag === "54") continue; // Ganti nominal lama jika ada
+
+        if (item.tag === "01") {
+          // Ubah Point of Initiation Method dari 11 (Statis) -> 12 (Dinamis)
+          out += "010212";
+          continue;
+        }
+
+        // Sisipkan Tag 54 (Transaction Amount) tepat sebelum Country Code (58)
+        if (!amountInserted && parseInt(item.tag, 10) >= 58) {
+          out += amountTag;
+          amountInserted = true;
+        }
+
+        out += item.tag + String(item.value.length).padStart(2, "0") + item.value;
+      }
+
+      if (!amountInserted) {
+        out += amountTag;
+      }
+
+      const payloadWithoutCrc = out + "6304";
+      const checksum = crc16ccitt(payloadWithoutCrc);
+      return payloadWithoutCrc + checksum;
+    }
+
+    function decodeQrFromCanvas(canvas) {
+      if (typeof jsQR === "undefined") return null;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imgData.data, imgData.width, imgData.height, {
+        inversionAttempts: "attemptBoth"
+      });
+      return code && code.data && code.data.startsWith("000201") ? code.data : null;
+    }
+
+    async function extractStaticQrisFromFile(imgSrc) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = async function () {
+          // 1. Coba native BarcodeDetector jika tersedia di browser
+          if ("BarcodeDetector" in window) {
+            try {
+              const detector = new BarcodeDetector({ formats: ["qr_code"] });
+              const barcodes = await detector.detect(img);
+              if (barcodes && barcodes.length > 0 && barcodes[0].rawValue.startsWith("000201")) {
+                return resolve(barcodes[0].rawValue);
+              }
+            } catch (err) {}
+          }
+
+          // 2. Scan penuh dengan jsQR
+          const maxDim = 900;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c1 = document.createElement("canvas");
+          c1.width = Math.round(img.width * scale);
+          c1.height = Math.round(img.height * scale);
+          c1.getContext("2d").drawImage(img, 0, 0, c1.width, c1.height);
+          const fullResult = decodeQrFromCanvas(c1);
+          if (fullResult) return resolve(fullResult);
+
+          // 3. Scan area tengah poster QRIS (fokus ke matriks QR)
+          const cropSize = Math.min(img.width, Math.round(img.height * 0.65));
+          const sx = Math.round((img.width - cropSize) / 2);
+          const sy = Math.round((img.height - cropSize) / 2);
+          const c2 = document.createElement("canvas");
+          c2.width = 650;
+          c2.height = 650;
+          c2.getContext("2d").drawImage(img, sx, sy, cropSize, cropSize, 0, 0, 650, 650);
+          const cropResult = decodeQrFromCanvas(c2);
+          resolve(cropResult);
+        };
+        img.onerror = () => resolve(null);
+        img.src = imgSrc;
+      });
+    }
+
+    async function ensureStaticQrisLoaded() {
+      if (cachedStaticQris && cachedStaticQris.startsWith("000201")) {
+        return cachedStaticQris;
+      }
+
+      const saved = localStorage.getItem("phoenix_static_qris");
+      if (saved && saved.startsWith("000201")) {
+        cachedStaticQris = saved;
+        return cachedStaticQris;
+      }
+
+      const candidates = ["21224.jpg", "qris.jpg", "QRIS.jpg", "qris.png"];
+      for (const file of candidates) {
+        const decoded = await extractStaticQrisFromFile(file);
+        if (decoded) {
+          cachedStaticQris = decoded;
+          resolvedStaticQrFile = file;
+          try { localStorage.setItem("phoenix_static_qris", decoded); } catch (e) {}
+          return decoded;
+        }
+      }
+      return null;
+    }
+
+    function createBrandedDynamicQrImage(dynamicPayload, amount) {
+      if (typeof QRious === "undefined") return null;
+
+      // Generate QR code bersih dengan margin cukup agar mudah discan semua e-wallet
+      const qr = new QRious({
+        value: dynamicPayload,
+        size: 520,
+        level: "M",
+        background: "#ffffff",
+        foreground: "#111827",
+        padding: 24
+      });
+
+      // Buat kartu QRIS rapi dengan keterangan Merchant & Nominal untuk disimpan/discan
+      const card = document.createElement("canvas");
+      card.width = 600;
+      card.height = 720;
+      const ctx = card.getContext("2d");
+
+      // Background putih
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, card.width, card.height);
+
+      // Header merah-oranye Phoenix
+      const grad = ctx.createLinearGradient(0, 0, 600, 0);
+      grad.addColorStop(0, "#991b1b");
+      grad.addColorStop(1, "#ea580c");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 600, 92);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 26px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("QRIS • PHOENIX DISSERT", 300, 44);
+
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "700 16px sans-serif";
+      ctx.fillText("Gabin Ice Cream Batam • NMID: ID1026626974202", 300, 74);
+
+      // Gambar QR Code di tengah
+      ctx.drawImage(qr.canvas, 40, 106, 520, 520);
+
+      // Kotak nominal di bawah QR
+      ctx.fillStyle = "#fff7ed";
+      ctx.fillRect(40, 634, 520, 64);
+      ctx.strokeStyle = "#fb923c";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 634, 520, 64);
+
+      ctx.fillStyle = "#9a3412";
+      ctx.font = "700 15px sans-serif";
+      ctx.fillText("TOTAL PEMBAYARAN OTOMATIS", 300, 657);
+
+      ctx.fillStyle = "#ea580c";
+      ctx.font = "800 24px sans-serif";
+      ctx.fillText(formatRupiah(amount), 300, 686);
+
+      return card.toDataURL("image/png");
+    }
+
+    async function refreshDynamicQrDisplay(grandTotal) {
       const qrImg = document.getElementById("qris-img");
       const dlBtn = document.getElementById("download-qr-btn");
-      const candidates = ["21224.jpg", "qris.jpg", "QRIS.jpg", "qris.png"];
-      let idx = 0;
+      const statusBadge = document.getElementById("qris-dynamic-status");
 
-      const fallbackQrSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-        <rect width="240" height="240" fill="#ffffff"/>
-        <rect x="16" y="16" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
-        <rect x="30" y="30" width="28" height="28" rx="3" fill="#1e1b18"/>
-        <rect x="168" y="16" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
-        <rect x="182" y="30" width="28" height="28" rx="3" fill="#1e1b18"/>
-        <rect x="16" y="168" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
-        <rect x="30" y="182" width="28" height="28" rx="3" fill="#1e1b18"/>
-        <path d="M92 20h16v16H92zm32 0h16v32h-16zm-32 32h16v16H92zM20 92h32v16H20zm48 0h16v32H68zm32 16h40v16h-40zm56-16h16v32h-16zm32 0h32v16h-32zM92 140h16v32H92zm32 16h32v16h-32zm48-16h16v48h-16zm32 32h16v32h-16zm-112 32h48v16H92zm64 0h16v16h-16z" fill="#1e1b18"/>
-        <rect x="64" y="98" width="112" height="44" rx="8" fill="#dc2626"/>
-        <text x="120" y="117" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold">UPLOAD FILE QRIS</text>
-        <text x="120" y="131" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="9" font-weight="bold">21224.jpg / qris.jpg</text>
-      </svg>`;
-      const fallbackUri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackQrSvg);
-
-      qrImg.onerror = function () {
-        idx++;
-        if (idx < candidates.length) {
-          qrImg.src = candidates[idx];
-          dlBtn.href = candidates[idx];
-        } else {
-          qrImg.onerror = null;
-          qrImg.src = fallbackUri;
-          dlBtn.href = fallbackUri;
-          dlBtn.download = "QRIS-PHOENIX-DISSERT.svg";
+      const staticPayload = await ensureStaticQrisLoaded();
+      if (staticPayload) {
+        const dynamicPayload = buildDynamicQrisPayload(staticPayload, grandTotal);
+        if (dynamicPayload) {
+          const qrDataUrl = createBrandedDynamicQrImage(dynamicPayload, grandTotal);
+          if (qrDataUrl) {
+            qrImg.src = qrDataUrl;
+            dlBtn.href = qrDataUrl;
+            dlBtn.download = `QRIS-PHOENIX-DISSERT-${grandTotal}.png`;
+            statusBadge.textContent = `✅ Nominal ${formatRupiah(grandTotal)} Otomatis Terisi`;
+            statusBadge.style.background = "#dcfce7";
+            statusBadge.style.color = "#15803d";
+            return;
+          }
         }
-      };
-    })();
+      }
 
-    function selectZone(zoneName, cost, btnEl) {
+      // Fallback ke file gambar QRIS statis jika pembacaan belum tersedia
+      qrImg.src = resolvedStaticQrFile;
+      dlBtn.href = resolvedStaticQrFile;
+      dlBtn.download = "QRIS-PHOENIX-DISSERT.jpg";
+      statusBadge.textContent = `Masukkan Nominal ${formatRupiah(grandTotal)} Saat Scan`;
+      statusBadge.style.background = "#fef3c7";
+      statusBadge.style.color = "#b45309";
+    }
+
+    // Muat & cache QRIS statis di latar belakang saat halaman dibuka
+    window.addEventListener("load", () => {
+      ensureStaticQrisLoaded();
+    });
+
+    // ==========================================
+    // ONGKIR & FORMULIR PESANAN
+    // ==========================================
+    function selectZone(zoneName, cost, btnEl, isManual = false) {
+      if (isManual) manualZoneOverride = true;
       selectedZoneName = zoneName;
       selectedShippingCost = cost;
       document.querySelectorAll(".zone-option").forEach(btn => btn.classList.remove("active"));
       btnEl.classList.add("active");
       updateOrderSummary();
+    }
+
+    function autoDetectZone() {
+      if (manualZoneOverride) return;
+      const addr = document.getElementById("cust-address").value.toLowerCase();
+
+      const luarKeywords = [
+        "batam center", "batam centre", "batam kota", "nagoya", "lubuk baja",
+        "bengkong", "sekupang", "tiban", "patam", "baloi", "pelita", "jodoh",
+        "sei panas", "sungai panas", "nongsa", "botania", "punggur", "kabil",
+        "bandara", "hang nadim", "orchard", "sukajadi", "kepri mall", "mega mall",
+        "bcs", "grand batam", "piayu", "sei beduk", "sungai beduk"
+      ];
+
+      const batuAjiKeywords = [
+        "batu aji", "batuaji", "sagulung", "tembesi", "aviari", "marina",
+        "tanjung uncang", "tj uncang", "muka kuning", "mukakuning", "panbil",
+        "barelang", "kibing", "bukit tempayan", "sungai langkai", "sungai lekop",
+        "sungai pelunggut"
+      ];
+
+      if (luarKeywords.some(k => addr.includes(k))) {
+        selectZone("Di Luar Batu Aji & Sekitarnya", 20000, document.getElementById("zone-btn-luar"), false);
+      } else if (batuAjiKeywords.some(k => addr.includes(k))) {
+        selectZone("Wilayah Batu Aji & Sekitarnya", 10000, document.getElementById("zone-btn-batuaji"), false);
+      }
     }
 
     function handleOrderTypeChange() {
@@ -1220,6 +1480,8 @@
       const qrisPanel = document.getElementById("qris-panel");
       if (method === "QRIS / Scan QR") {
         qrisPanel.style.display = "block";
+        const { grandTotal } = getCartSummary();
+        refreshDynamicQrDisplay(grandTotal);
       } else {
         qrisPanel.style.display = "none";
       }
@@ -1359,6 +1621,11 @@
       `;
 
       document.getElementById("qris-amount").textContent = formatRupiah(grandTotal);
+      document.getElementById("btn-qr-amount").textContent = formatRupiah(grandTotal);
+
+      if (selectedPayment === "QRIS / Scan QR") {
+        refreshDynamicQrDisplay(grandTotal);
+      }
     }
 
     function openModal() {
