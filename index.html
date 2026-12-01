@@ -53,7 +53,7 @@
       background-size: 200% 200%;
       animation: fireBgShift 8s ease infinite;
       color: #fff;
-      padding: 26px 20px 38px;
+      padding: 26px 20px 36px;
       border-bottom-left-radius: 32px;
       border-bottom-right-radius: 32px;
       text-align: center;
@@ -192,23 +192,44 @@
     .hero p {
       font-size: 13.5px;
       color: rgba(255, 255, 255, 0.92);
-      max-width: 450px;
-      margin: 0 auto 14px;
+      max-width: 460px;
+      margin: 0 auto 12px;
+    }
+
+    /* Spanduk Partai Kecil & Besar */
+    .bulk-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #450a0a;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.4);
+      border: 1.5px solid #fef9c3;
+      animation: glowBanner 2.2s ease-in-out infinite;
+    }
+
+    @keyframes glowBanner {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(251, 191, 36, 0.4); }
+      50% { transform: scale(1.03); box-shadow: 0 8px 24px rgba(253, 224, 71, 0.65); }
     }
 
     .store-meta {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
     }
 
     .store-meta span {
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
@@ -219,11 +240,31 @@
       padding: 0 16px;
     }
 
+    .info-strip {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
+      border: 1.5px solid #fdba74;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #7c2d12;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.07);
+    }
+
+    .info-strip strong {
+      color: #b91c1c;
+    }
+
     .filter-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 18px 0 6px;
+      padding: 14px 0 6px;
       scrollbar-width: none;
     }
 
@@ -575,6 +616,24 @@
       cursor: pointer;
     }
 
+    .deposit-alert {
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #78350f;
+      line-height: 1.45;
+    }
+
+    .deposit-alert strong {
+      color: #b91c1c;
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
     .order-summary {
       background: linear-gradient(135deg, #fff7ed, #fef2f2);
       border: 1.5px solid #fed7aa;
@@ -612,11 +671,35 @@
       display: flex;
       justify-content: space-between;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--primary);
       margin-top: 7px;
       padding-top: 7px;
       border-top: 1.5px solid #fdba74;
+    }
+
+    .order-deposit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .order-remaining-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+      padding: 0 2px;
     }
 
     .form-group {
@@ -742,6 +825,12 @@
       box-shadow: 0 4px 12px rgba(249, 115, 22, 0.18);
     }
 
+    .pay-option:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      background: #f5f5f4;
+    }
+
     .qris-box {
       margin-top: 10px;
       background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
@@ -796,11 +885,18 @@
       margin-top: 1px;
     }
 
+    .qris-amount-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #b45309;
+      margin-top: 4px;
+    }
+
     .qris-amount {
       font-size: 20px;
       font-weight: 800;
       color: #ea580c;
-      margin: 4px 0 10px;
+      margin: 2px 0 10px;
     }
 
     .qris-img-frame {
@@ -936,14 +1032,25 @@
       <div class="badge-top">🔥 Tiramisu Sodok • Fresh Homemade</div>
       <h1>PHOENIX DISSERT</h1>
       <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
+      
+      <!-- Spanduk Utama Partai Kecil & Besar -->
+      <div class="bulk-banner">🎉 MENERIMA PESANAN PARTAI KECIL DAN BESAR 🎉</div>
+
       <div class="store-meta">
         <span>📍 Batu Aji, Batam</span>
         <span>🛵 Ongkir Rp 10k / Rp 20k</span>
+        <span>💳 > 10 Porsi Wajib Deposit 50%</span>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- Info Ketentuan Pesanan Partai -->
+    <div class="info-strip">
+      <span>🎂 <strong>MENERIMA PESANAN PARTAI KECIL DAN BESAR</strong> (Acara, Arisan, Ulang Tahun, Kantor)</span>
+      <span>⚠️ Pemesanan <strong>di atas 10 porsi</strong> wajib melakukan <strong>Deposit 50%</strong></span>
+    </div>
+
     <!-- Filter Kategori -->
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterMenu('all', this)">✨ Semua Varian (6)</button>
@@ -978,6 +1085,12 @@
       <div class="modal-header">
         <h3>🔥 Konfirmasi Pesanan</h3>
         <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <!-- Notifikasi Wajib Deposit 50% jika > 10 Porsi -->
+      <div class="deposit-alert" id="deposit-alert-box" style="display: none;">
+        <strong>⚠️ Ketentuan Pesanan Partai (> 10 Porsi)</strong>
+        Pesanan kamu berjumlah <span id="alert-qty-count">0</span> porsi. Sesuai ketentuan toko, pesanan di atas 10 porsi wajib melakukan <b>Deposit 50%</b> terlebih dahulu (via QRIS atau Transfer).
       </div>
 
       <div class="order-summary" id="modal-items"></div>
@@ -1019,21 +1132,24 @@
 
         <!-- Menu Metode Pembayaran & QR Dinamis -->
         <div class="form-group">
-          <label>Metode Pembayaran *</label>
+          <label id="payment-label">Metode Pembayaran *</label>
           <div class="payment-grid">
-            <button type="button" class="pay-option active" onclick="selectPayment('QRIS / Scan QR', this)">
+            <button type="button" id="pay-btn-qris" class="pay-option active" onclick="selectPayment('QRIS / Scan QR', this)">
               <span>📱</span>
               QRIS / QR
             </button>
-            <button type="button" class="pay-option" onclick="selectPayment('Cash / COD', this)">
+            <button type="button" id="pay-btn-cod" class="pay-option" onclick="selectPayment('Cash / COD', this)">
               <span>💵</span>
               Cash / COD
             </button>
-            <button type="button" class="pay-option" onclick="selectPayment('Transfer / E-Wallet', this)">
+            <button type="button" id="pay-btn-transfer" class="pay-option" onclick="selectPayment('Transfer / E-Wallet', this)">
               <span>🏦</span>
               Transfer
             </button>
           </div>
+          <span class="form-hint" id="cod-disabled-hint" style="display: none; color: #b91c1c; font-weight: 600;">
+            * Cash / COD penuh tidak tersedia untuk pesanan di atas 10 porsi. Silakan bayar Deposit 50% via QRIS atau Transfer.
+          </span>
 
           <!-- Panel Pembayaran QRIS Dinamis -->
           <div class="qris-box" id="qris-panel">
@@ -1041,6 +1157,7 @@
             <div id="qris-dynamic-status" class="qris-auto-badge">✅ Nominal Otomatis Terisi di Aplikasi</div>
             <div class="qris-merchant">PHOENIX DISSERT</div>
             <div class="qris-submerchant">Merchant QRIS: Gabin Ice Cream Batam (NMID: ID1026626974202)</div>
+            <div class="qris-amount-label" id="qris-amount-label">TOTAL PEMBAYARAN</div>
             <div class="qris-amount" id="qris-amount">Rp 0</div>
             <div class="qris-img-frame">
               <img id="qris-img" src="21224.jpg" alt="Kode QRIS Dinamis PHOENIX DISSERT" />
@@ -1048,7 +1165,7 @@
             <a id="download-qr-btn" href="21224.jpg" download="QRIS-PHOENIX-DISSERT.png" class="btn-save-qr">
               ⬇️ Simpan QRIS (<span id="btn-qr-amount">Rp 0</span>)
             </a>
-            <p class="qris-note">
+            <p class="qris-note" id="qris-note-text">
               Scan kode QRIS di atas dengan <strong>GoPay, DANA, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal tagihan otomatis muncul di aplikasi pembayaranmu!
             </p>
           </div>
@@ -1056,10 +1173,10 @@
 
         <div class="form-group">
           <label for="cust-note">Catatan Tambahan (Opsional)</label>
-          <input type="text" id="cust-note" placeholder="Contoh: Tambah sendok, titip di pos, dll." />
+          <input type="text" id="cust-note" placeholder="Contoh: Acara jam 10 pagi, tambah sendok, dll." />
         </div>
 
-        <button type="submit" class="btn-wa-submit">
+        <button type="submit" class="btn-wa-submit" id="btn-wa-submit">
           📲 Kirim Pesanan ke WhatsApp
         </button>
       </form>
@@ -1072,9 +1189,9 @@
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
     const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
+    const DEPOSIT_MIN_QTY = 10; // Di atas 10 porsi wajib deposit 50%
+    const DEPOSIT_RATE = 0.5;   // 50%
 
-    // Opsional: Jika ingin menempel string mentah QRIS statis secara langsung, isi di sini.
-    // Jika dibiarkan kosong (""), sistem otomatis membaca dan mengonversi file 21224.jpg / qris.jpg!
     const MANUAL_STATIC_QRIS = "";
 
     const MENU_ITEMS = [
@@ -1224,16 +1341,14 @@
       let amountInserted = false;
 
       for (const item of tags) {
-        if (item.tag === "63") continue; // CRC akan dihitung ulang di akhir
-        if (item.tag === "54") continue; // Ganti nominal lama jika ada
+        if (item.tag === "63") continue;
+        if (item.tag === "54") continue;
 
         if (item.tag === "01") {
-          // Ubah Point of Initiation Method dari 11 (Statis) -> 12 (Dinamis)
           out += "010212";
           continue;
         }
 
-        // Sisipkan Tag 54 (Transaction Amount) tepat sebelum Country Code (58)
         if (!amountInserted && parseInt(item.tag, 10) >= 58) {
           out += amountTag;
           amountInserted = true;
@@ -1266,7 +1381,6 @@
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = async function () {
-          // 1. Coba native BarcodeDetector jika tersedia di browser
           if ("BarcodeDetector" in window) {
             try {
               const detector = new BarcodeDetector({ formats: ["qr_code"] });
@@ -1277,7 +1391,6 @@
             } catch (err) {}
           }
 
-          // 2. Scan penuh dengan jsQR
           const maxDim = 900;
           const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
           const c1 = document.createElement("canvas");
@@ -1287,7 +1400,6 @@
           const fullResult = decodeQrFromCanvas(c1);
           if (fullResult) return resolve(fullResult);
 
-          // 3. Scan area tengah poster QRIS (fokus ke matriks QR)
           const cropSize = Math.min(img.width, Math.round(img.height * 0.65));
           const sx = Math.round((img.width - cropSize) / 2);
           const sy = Math.round((img.height - cropSize) / 2);
@@ -1327,10 +1439,9 @@
       return null;
     }
 
-    function createBrandedDynamicQrImage(dynamicPayload, amount) {
+    function createBrandedDynamicQrImage(dynamicPayload, amount, isDeposit) {
       if (typeof QRious === "undefined") return null;
 
-      // Generate QR code bersih dengan margin cukup agar mudah discan semua e-wallet
       const qr = new QRious({
         value: dynamicPayload,
         size: 520,
@@ -1340,17 +1451,14 @@
         padding: 24
       });
 
-      // Buat kartu QRIS rapi dengan keterangan Merchant & Nominal untuk disimpan/discan
       const card = document.createElement("canvas");
       card.width = 600;
       card.height = 720;
       const ctx = card.getContext("2d");
 
-      // Background putih
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, card.width, card.height);
 
-      // Header merah-oranye Phoenix
       const grad = ctx.createLinearGradient(0, 0, 600, 0);
       grad.addColorStop(0, "#991b1b");
       grad.addColorStop(1, "#ea580c");
@@ -1366,10 +1474,8 @@
       ctx.font = "700 16px sans-serif";
       ctx.fillText("Gabin Ice Cream Batam • NMID: ID1026626974202", 300, 74);
 
-      // Gambar QR Code di tengah
       ctx.drawImage(qr.canvas, 40, 106, 520, 520);
 
-      // Kotak nominal di bawah QR
       ctx.fillStyle = "#fff7ed";
       ctx.fillRect(40, 634, 520, 64);
       ctx.strokeStyle = "#fb923c";
@@ -1378,7 +1484,7 @@
 
       ctx.fillStyle = "#9a3412";
       ctx.font = "700 15px sans-serif";
-      ctx.fillText("TOTAL PEMBAYARAN OTOMATIS", 300, 657);
+      ctx.fillText(isDeposit ? "DEPOSIT / DP 50% (BAYAR SEKARANG)" : "TOTAL PEMBAYARAN OTOMATIS", 300, 657);
 
       ctx.fillStyle = "#ea580c";
       ctx.font = "800 24px sans-serif";
@@ -1387,21 +1493,25 @@
       return card.toDataURL("image/png");
     }
 
-    async function refreshDynamicQrDisplay(grandTotal) {
+    async function refreshDynamicQrDisplay(payableAmount, isDeposit) {
       const qrImg = document.getElementById("qris-img");
       const dlBtn = document.getElementById("download-qr-btn");
       const statusBadge = document.getElementById("qris-dynamic-status");
 
       const staticPayload = await ensureStaticQrisLoaded();
       if (staticPayload) {
-        const dynamicPayload = buildDynamicQrisPayload(staticPayload, grandTotal);
+        const dynamicPayload = buildDynamicQrisPayload(staticPayload, payableAmount);
         if (dynamicPayload) {
-          const qrDataUrl = createBrandedDynamicQrImage(dynamicPayload, grandTotal);
+          const qrDataUrl = createBrandedDynamicQrImage(dynamicPayload, payableAmount, isDeposit);
           if (qrDataUrl) {
             qrImg.src = qrDataUrl;
             dlBtn.href = qrDataUrl;
-            dlBtn.download = `QRIS-PHOENIX-DISSERT-${grandTotal}.png`;
-            statusBadge.textContent = `✅ Nominal ${formatRupiah(grandTotal)} Otomatis Terisi`;
+            dlBtn.download = isDeposit
+              ? `QRIS-DP50-PHOENIX-DISSERT-${payableAmount}.png`
+              : `QRIS-PHOENIX-DISSERT-${payableAmount}.png`;
+            statusBadge.textContent = isDeposit
+              ? `✅ Nominal DP 50% (${formatRupiah(payableAmount)}) Otomatis Terisi`
+              : `✅ Nominal ${formatRupiah(payableAmount)} Otomatis Terisi`;
             statusBadge.style.background = "#dcfce7";
             statusBadge.style.color = "#15803d";
             return;
@@ -1409,22 +1519,22 @@
         }
       }
 
-      // Fallback ke file gambar QRIS statis jika pembacaan belum tersedia
       qrImg.src = resolvedStaticQrFile;
       dlBtn.href = resolvedStaticQrFile;
       dlBtn.download = "QRIS-PHOENIX-DISSERT.jpg";
-      statusBadge.textContent = `Masukkan Nominal ${formatRupiah(grandTotal)} Saat Scan`;
+      statusBadge.textContent = isDeposit
+        ? `Masukkan Nominal DP 50% (${formatRupiah(payableAmount)}) Saat Scan`
+        : `Masukkan Nominal ${formatRupiah(payableAmount)} Saat Scan`;
       statusBadge.style.background = "#fef3c7";
       statusBadge.style.color = "#b45309";
     }
 
-    // Muat & cache QRIS statis di latar belakang saat halaman dibuka
     window.addEventListener("load", () => {
       ensureStaticQrisLoaded();
     });
 
     // ==========================================
-    // ONGKIR & FORMULIR PESANAN
+    // ONGKIR, DEPOSIT 50% (> 10 PORSI), & FORMULIR
     // ==========================================
     function selectZone(zoneName, cost, btnEl, isManual = false) {
       if (isManual) manualZoneOverride = true;
@@ -1473,6 +1583,7 @@
     }
 
     function selectPayment(method, btnEl) {
+      if (btnEl && btnEl.disabled) return;
       selectedPayment = method;
       document.querySelectorAll(".pay-option").forEach(btn => btn.classList.remove("active"));
       btnEl.classList.add("active");
@@ -1480,8 +1591,8 @@
       const qrisPanel = document.getElementById("qris-panel");
       if (method === "QRIS / Scan QR") {
         qrisPanel.style.display = "block";
-        const { grandTotal } = getCartSummary();
-        refreshDynamicQrDisplay(grandTotal);
+        const { isDepositRequired, payableNow } = getCartSummary();
+        refreshDynamicQrDisplay(payableNow, isDepositRequired);
       } else {
         qrisPanel.style.display = "none";
       }
@@ -1582,15 +1693,34 @@
       const shippingCost = isDelivery ? selectedShippingCost : 0;
       const grandTotal = subtotalMenu + shippingCost;
 
-      return { items, totalQty, subtotalMenu, isDelivery, shippingCost, grandTotal };
+      // Wajib Deposit 50% jika pesanan di atas 10 porsi (> 10)
+      const isDepositRequired = totalQty > DEPOSIT_MIN_QTY;
+      const depositAmount = isDepositRequired ? Math.round(grandTotal * DEPOSIT_RATE) : grandTotal;
+      const remainingAmount = isDepositRequired ? grandTotal - depositAmount : 0;
+      const payableNow = isDepositRequired ? depositAmount : grandTotal;
+
+      return {
+        items,
+        totalQty,
+        subtotalMenu,
+        isDelivery,
+        shippingCost,
+        grandTotal,
+        isDepositRequired,
+        depositAmount,
+        remainingAmount,
+        payableNow
+      };
     }
 
     function updateCartBar() {
-      const { totalQty, subtotalMenu } = getCartSummary();
+      const { totalQty, subtotalMenu, isDepositRequired } = getCartSummary();
       const bar = document.getElementById("cart-bar");
 
       if (totalQty > 0) {
-        document.getElementById("cart-qty-text").textContent = `${totalQty} Box dipilih`;
+        document.getElementById("cart-qty-text").textContent = isDepositRequired
+          ? `${totalQty} Porsi dipilih • Wajib Deposit 50%`
+          : `${totalQty} Porsi dipilih`;
         document.getElementById("cart-total-text").textContent = formatRupiah(subtotalMenu);
         bar.classList.add("show");
       } else {
@@ -1599,8 +1729,47 @@
     }
 
     function updateOrderSummary() {
-      const { items, isDelivery, shippingCost, grandTotal } = getCartSummary();
+      const {
+        items,
+        totalQty,
+        isDelivery,
+        shippingCost,
+        grandTotal,
+        isDepositRequired,
+        depositAmount,
+        remainingAmount,
+        payableNow
+      } = getCartSummary();
+
       if (items.length === 0) return;
+
+      // Tampilkan / sembunyikan alert wajib Deposit 50%
+      const alertBox = document.getElementById("deposit-alert-box");
+      const codBtn = document.getElementById("pay-btn-cod");
+      const codHint = document.getElementById("cod-disabled-hint");
+      const qrisBtn = document.getElementById("pay-btn-qris");
+      const paymentLabel = document.getElementById("payment-label");
+      const waSubmitBtn = document.getElementById("btn-wa-submit");
+
+      if (isDepositRequired) {
+        alertBox.style.display = "block";
+        document.getElementById("alert-qty-count").textContent = totalQty;
+        codBtn.disabled = true;
+        codHint.style.display = "block";
+        paymentLabel.textContent = "Metode Pembayaran Deposit 50% *";
+        waSubmitBtn.textContent = `📲 Konfirmasi Pesanan & DP 50% ke WA`;
+
+        // Jika sebelumnya memilih Cash / COD, otomatis alihkan ke QRIS
+        if (selectedPayment === "Cash / COD") {
+          selectPayment("QRIS / Scan QR", qrisBtn);
+        }
+      } else {
+        alertBox.style.display = "none";
+        codBtn.disabled = false;
+        codHint.style.display = "none";
+        paymentLabel.textContent = "Metode Pembayaran *";
+        waSubmitBtn.textContent = "📲 Kirim Pesanan ke WhatsApp";
+      }
 
       const summaryEl = document.getElementById("modal-items");
       summaryEl.innerHTML = `
@@ -1615,16 +1784,34 @@
           <span>${isDelivery ? formatRupiah(shippingCost) : "Rp 0"}</span>
         </div>
         <div class="order-total">
-          <span>Total Pembayaran</span>
+          <span>${isDepositRequired ? "Total Keseluruhan" : "Total Pembayaran"}</span>
           <span>${formatRupiah(grandTotal)}</span>
         </div>
+        ${isDepositRequired ? `
+          <div class="order-deposit-row">
+            <span>💳 Wajib Deposit / DP 50%</span>
+            <span>${formatRupiah(depositAmount)}</span>
+          </div>
+          <div class="order-remaining-row">
+            <span>Sisa Pelunasan (50%)</span>
+            <span>${formatRupiah(remainingAmount)}</span>
+          </div>
+        ` : ""}
       `;
 
-      document.getElementById("qris-amount").textContent = formatRupiah(grandTotal);
-      document.getElementById("btn-qr-amount").textContent = formatRupiah(grandTotal);
+      document.getElementById("qris-amount-label").textContent = isDepositRequired
+        ? "NOMINAL DEPOSIT / DP 50% (BAYAR SEKARANG)"
+        : "TOTAL PEMBAYARAN";
+      document.getElementById("qris-amount").textContent = formatRupiah(payableNow);
+      document.getElementById("btn-qr-amount").textContent = formatRupiah(payableNow);
+
+      const qrisNoteEl = document.getElementById("qris-note-text");
+      qrisNoteEl.innerHTML = isDepositRequired
+        ? `Scan kode QRIS di atas untuk membayar <strong>Deposit 50% (${formatRupiah(payableNow)})</strong>. Nominal otomatis terisi di aplikasi pembayaranmu, lalu lampirkan bukti transfer di WhatsApp.`
+        : `Scan kode QRIS di atas dengan <strong>GoPay, DANA, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal tagihan otomatis muncul di aplikasi pembayaranmu!`;
 
       if (selectedPayment === "QRIS / Scan QR") {
-        refreshDynamicQrDisplay(grandTotal);
+        refreshDynamicQrDisplay(payableNow, isDepositRequired);
       }
     }
 
@@ -1645,7 +1832,19 @@
 
     function sendToWhatsApp(e) {
       e.preventDefault();
-      const { items, subtotalMenu, isDelivery, shippingCost, grandTotal } = getCartSummary();
+      const {
+        items,
+        totalQty,
+        subtotalMenu,
+        isDelivery,
+        shippingCost,
+        grandTotal,
+        isDepositRequired,
+        depositAmount,
+        remainingAmount,
+        payableNow
+      } = getCartSummary();
+
       if (items.length === 0) return;
 
       const name = document.getElementById("cust-name").value.trim();
@@ -1657,15 +1856,24 @@
         .map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.subtotal)}`)
         .join("\n");
 
-      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n\n`;
-      message += `*Detail Pesanan:*\n${itemLines}\n\n`;
-      message += `*Subtotal Menu:* ${formatRupiah(subtotalMenu)}\n`;
+      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n`;
+      if (isDepositRequired) {
+        message += `_(Pesanan Partai: ${totalQty} Porsi)_\n`;
+      }
+      message += `\n*Detail Pesanan:*\n${itemLines}\n\n`;
+      message += `*Subtotal Menu (${totalQty} Porsi):* ${formatRupiah(subtotalMenu)}\n`;
       if (isDelivery) {
         message += `*Ongkir (${selectedZoneName}):* ${formatRupiah(shippingCost)}\n`;
       } else {
         message += `*Ongkir:* Rp 0 (Ambil di Tempat)\n`;
       }
-      message += `*Total Pembayaran:* ${formatRupiah(grandTotal)}\n`;
+      message += `*Total Keseluruhan:* ${formatRupiah(grandTotal)}\n`;
+
+      if (isDepositRequired) {
+        message += `*Wajib Deposit / DP 50%:* ${formatRupiah(depositAmount)}\n`;
+        message += `*Sisa Pelunasan (50%):* ${formatRupiah(remainingAmount)}\n`;
+      }
+
       message += `-------------------------\n`;
       message += `*Nama:* ${name}\n`;
       message += `*Alamat Lengkap:* ${address}\n`;
@@ -1673,12 +1881,15 @@
       if (isDelivery) {
         message += `*Wilayah Ongkir:* ${selectedZoneName}\n`;
       }
-      message += `*Pembayaran:* ${selectedPayment}\n`;
+      message += `*Metode Pembayaran:* ${selectedPayment}\n`;
       if (note) {
         message += `*Catatan:* ${note}\n`;
       }
-      if (selectedPayment === "QRIS / Scan QR") {
-        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* sebesar *${formatRupiah(grandTotal)}* di chat ini ya Kak. 🙏`;
+
+      if (isDepositRequired) {
+        message += `\nSaya akan melampirkan *bukti transfer Deposit 50%* sebesar *${formatRupiah(payableNow)}* via ${selectedPayment} di chat ini ya Kak. 🙏`;
+      } else if (selectedPayment === "QRIS / Scan QR") {
+        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* sebesar *${formatRupiah(payableNow)}* di chat ini ya Kak. 🙏`;
       } else {
         message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
       }
