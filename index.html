@@ -38,7 +38,6 @@
       padding-bottom: 110px;
     }
 
-    /* Header / Hero */
     .hero {
       background: linear-gradient(135deg, #3e2220 0%, #5c3633 60%, #7c4a3a 100%);
       color: #fff;
@@ -107,14 +106,12 @@
       border-radius: 999px;
     }
 
-    /* Container */
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* Filter Tabs */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -148,7 +145,6 @@
       box-shadow: 0 4px 12px rgba(74, 44, 42, 0.2);
     }
 
-    /* Section Header */
     .section-title {
       margin: 14px 0 14px;
       display: flex;
@@ -168,7 +164,6 @@
       font-weight: 600;
     }
 
-    /* Menu Grid */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -182,7 +177,6 @@
       }
     }
 
-    /* Menu Card */
     .card {
       background: var(--surface);
       border-radius: 20px;
@@ -317,7 +311,6 @@
       color: var(--primary);
     }
 
-    /* Floating Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 16px;
@@ -366,7 +359,6 @@
       gap: 6px;
     }
 
-    /* Checkout Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -527,7 +519,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="hero">
     <div class="badge-top">🍰 Tiramisu Sodok • Fresh Homemade</div>
     <h1>PHOENIX DISSERT</h1>
@@ -539,7 +530,6 @@
   </header>
 
   <main class="container">
-    <!-- Filter Kategori -->
     <div class="filter-bar">
       <button class="filter-btn active" onclick="filterMenu('all', this)">Semua Varian (6)</button>
       <button class="filter-btn" onclick="filterMenu('bestseller', this)">🔥 Best Seller</button>
@@ -552,11 +542,9 @@
       <span id="menu-count">6 Menu Tersedia</span>
     </div>
 
-    <!-- Grid Menu -->
     <section class="menu-grid" id="menu-grid"></section>
   </main>
 
-  <!-- Floating Cart Bar -->
   <div class="cart-bar" id="cart-bar" onclick="openModal()">
     <div class="cart-info">
       <small id="cart-qty-text">0 Box dipilih</small>
@@ -567,7 +555,6 @@
     </div>
   </div>
 
-  <!-- Modal Checkout -->
   <div class="modal-backdrop" id="checkout-modal" onclick="closeModalOnOutside(event)">
     <div class="modal">
       <div class="modal-header">
@@ -618,11 +605,8 @@
   </div>
 
   <script>
-    // ==========================================
-    // PENGATURAN TOKO & DAFTAR MENU
-    // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
-    const WHATSAPP_NUMBER = "628986096048"; // Nomor WA: 089-8609-6048
+    const WHATSAPP_NUMBER = "628986096048";
 
     const MENU_ITEMS = [
       {
@@ -631,7 +615,7 @@
         price: 25000,
         category: "bestseller",
         tag: "Best Seller",
-        image: "21212.jpg",
+        image: "VEGA_1796130990007.jpg",
         fallbackColor: "#789f43",
         desc: "Lapisan krim tiramisu lumer dengan taburan bubuk matcha Jepang premium yang harum."
       },
@@ -641,7 +625,7 @@
         price: 25000,
         category: "classic",
         tag: "Favorit",
-        image: "21211.jpg",
+        image: "VEGA_1796130922846.jpg",
         fallbackColor: "#3f3835",
         desc: "Krim lembut creamy berpadu remahan biskuit cokelat hitam renyah yang manis pas."
       },
@@ -651,7 +635,7 @@
         price: 25000,
         category: "bestseller",
         tag: "Premium",
-        image: "21210.jpg",
+        image: "VEGA_1796130919608.jpg",
         fallbackColor: "#b86b28",
         desc: "Perpaduan krim lembut dengan remahan karamel Lotus Biscoff dan biskuit utuh di atasnya."
       },
@@ -661,7 +645,7 @@
         price: 25000,
         category: "classic",
         tag: "Klasik",
-        image: "21209.jpg",
+        image: "VEGA_1796130917066.jpg",
         fallbackColor: "#5c3324",
         desc: "Rasa autentik tiramisu klasik dengan krim lembut dan taburan bubuk kakao pekat."
       },
@@ -671,7 +655,7 @@
         price: 25000,
         category: "fruity",
         tag: "Fresh Fruit",
-        image: "21208.jpg",
+        image: "VEGA_1796130913335.jpg",
         fallbackColor: "#c8323b",
         desc: "Krim manis lembut berpadu selai stroberi segar dan topping buah stroberi utuh."
       },
@@ -681,13 +665,12 @@
         price: 25000,
         category: "fruity",
         tag: "Segar",
-        image: "21207.jpg",
+        image: "VEGA_1796130910372.jpg",
         fallbackColor: "#e59a10",
         desc: "Potongan buah mangga manis melimpah di atas lapisan krim tiramisu dingin yang segar."
       }
     ];
 
-    // State keranjang belanja
     let cart = {};
     let currentFilter = "all";
 
@@ -768,4 +751,105 @@
       for (const item of MENU_ITEMS) {
         const qty = cart[item.id] || 0;
         if (qty > 0) {
-     
+          const subtotal = qty * item.price;
+          totalQty += qty;
+          totalPrice += subtotal;
+          items.push({ ...item, qty, subtotal });
+        }
+      }
+      return { items, totalQty, totalPrice };
+    }
+
+    function updateCartBar() {
+      const { totalQty, totalPrice } = getCartSummary();
+      const bar = document.getElementById("cart-bar");
+
+      if (totalQty > 0) {
+        document.getElementById("cart-qty-text").textContent = `${totalQty} Box dipilih`;
+        document.getElementById("cart-total-text").textContent = formatRupiah(totalPrice);
+        bar.classList.add("show");
+      } else {
+        bar.classList.remove("show");
+      }
+    }
+
+    function openModal() {
+      const { items, totalPrice } = getCartSummary();
+      if (items.length === 0) return;
+
+      const summaryEl = document.getElementById("modal-items");
+      summaryEl.innerHTML = `
+        ${items.map(i => `
+          <div class="order-item">
+            <span><strong>${i.qty}x</strong> ${i.name}</span>
+            <span>${formatRupiah(i.subtotal)}</span>
+          </div>
+        `).join("")}
+        <div class="order-total">
+          <span>Total Pembayaran</span>
+          <span>${formatRupiah(totalPrice)}</span>
+        </div>
+      `;
+
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function closeModalOnOutside(e) {
+      if (e.target.id === "checkout-modal") closeModal();
+    }
+
+    function toggleAddress() {
+      const type = document.getElementById("order-type").value;
+      const addrGroup = document.getElementById("address-group");
+      const addrInput = document.getElementById("cust-address");
+      if (type === "Delivery / Kurir") {
+        addrGroup.style.display = "block";
+        addrInput.required = true;
+      } else {
+        addrGroup.style.display = "none";
+        addrInput.required = false;
+      }
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const { items, totalPrice } = getCartSummary();
+      if (items.length === 0) return;
+
+      const name = document.getElementById("cust-name").value.trim();
+      const orderType = document.getElementById("order-type").value;
+      const address = document.getElementById("cust-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const note = document.getElementById("cust-note").value.trim();
+
+      const itemLines = items
+        .map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.subtotal)}`)
+        .join("\n");
+
+      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🍰\n\n`;
+      message += `*Detail Pesanan:*\n${itemLines}\n\n`;
+      message += `*Total:* ${formatRupiah(totalPrice)}\n`;
+      message += `-------------------------\n`;
+      message += `*Nama:* ${name}\n`;
+      message += `*Pengambilan:* ${orderType}\n`;
+      if (orderType === "Delivery / Kurir" && address) {
+        message += `*Alamat:* ${address}\n`;
+      }
+      message += `*Pembayaran:* ${payment}\n`;
+      if (note) {
+        message += `*Catatan:* ${note}\n`;
+      }
+      message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
