@@ -764,8 +764,14 @@
 
     .payment-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
+    }
+
+    @media (min-width: 460px) {
+      .payment-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
     .pay-option {
@@ -775,7 +781,7 @@
       padding: 9px 6px;
       text-align: center;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -799,6 +805,87 @@
       opacity: 0.42;
       cursor: not-allowed;
       background: #f5f5f4;
+    }
+
+    .bank-box {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      border: 2px solid #f97316;
+      border-radius: 18px;
+      padding: 14px;
+      animation: fadeInQr 0.25s ease;
+    }
+
+    .bank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #fed7aa;
+    }
+
+    .bank-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .bank-row span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bank-row strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .norek-highlight {
+      font-family: monospace;
+      font-size: 15px !important;
+      color: #c2410c !important;
+      letter-spacing: 0.6px;
+    }
+
+    .bank-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bank-nominal-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ea580c;
+    }
+
+    .btn-copy-norek {
+      background: linear-gradient(135deg, #7c1d1d, #ea580c);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .qris-box {
@@ -1008,7 +1095,7 @@
 
       <div class="deposit-alert" id="deposit-alert-box" style="display: none;">
         <strong>⚠️ Ketentuan Pesanan Partai (> 10 Porsi)</strong>
-        Pesanan kamu berjumlah <span id="alert-qty-count">0</span> porsi. Pesanan di atas 10 porsi otomatis menggunakan skema <b>Deposit 50%</b> di awal (via QRIS atau Transfer).
+        Pesanan kamu berjumlah <span id="alert-qty-count">0</span> porsi. Pesanan di atas 10 porsi otomatis menggunakan skema <b>Deposit 50%</b> di awal (via SeaBank, QRIS, atau Transfer).
       </div>
 
       <div class="order-summary" id="modal-items"></div>
@@ -1069,6 +1156,10 @@
               <span>📱</span>
               QRIS / QR
             </button>
+            <button type="button" id="pay-btn-seabank" class="pay-option" onclick="selectPayment('SeaBank', this)">
+              <span>🧡</span>
+              SeaBank
+            </button>
             <button type="button" id="pay-btn-cod" class="pay-option" onclick="selectPayment('Cash / COD', this)">
               <span>💵</span>
               Cash / COD
@@ -1079,9 +1170,34 @@
             </button>
           </div>
           <span class="form-hint" id="cod-disabled-hint" style="display: none; color: #b91c1c; font-weight: 600;">
-            * Cash / COD penuh tidak tersedia saat menggunakan skema Deposit 50%. Silakan bayar Deposit via QRIS atau Transfer.
+            * Cash / COD penuh tidak tersedia saat menggunakan skema Deposit 50%. Silakan bayar Deposit via QRIS, SeaBank, atau Transfer.
           </span>
 
+          <!-- Panel Rekening SeaBank -->
+          <div class="bank-box" id="seabank-panel" style="display: none;">
+            <div class="bank-badge">🧡 REKENING SEABANK</div>
+            <div class="bank-row">
+              <span>Bank Tujuan</span>
+              <strong>SeaBank Indonesia</strong>
+            </div>
+            <div class="bank-row">
+              <span>Atas Nama</span>
+              <strong>Rangga Aji Igustira</strong>
+            </div>
+            <div class="bank-row">
+              <span>No. Rekening</span>
+              <strong class="norek-highlight" id="seabank-norek-text">901151026801</strong>
+            </div>
+            <div class="bank-actions">
+              <div class="bank-nominal-tag" id="seabank-amount-tag">Tagihan: Rp 0</div>
+              <button type="button" class="btn-copy-norek" id="btn-copy-norek" onclick="copySeaBankNorek()">📋 Salin No. Rek</button>
+            </div>
+            <p class="qris-note" style="margin-top: 8px; text-align: left;">
+              Transfer sesuai nominal di atas ke rekening <strong>SeaBank 901151026801</strong> a.n. <strong>Rangga Aji Igustira</strong>, lalu kirim bukti transfer di WhatsApp.
+            </p>
+          </div>
+
+          <!-- Panel Pembayaran QRIS Dinamis -->
           <div class="qris-box" id="qris-panel">
             <div class="qris-header">SCAN QRIS PEMBAYARAN</div>
             <div id="qris-dynamic-status" class="qris-auto-badge">✅ Nominal Otomatis Terisi di Aplikasi</div>
@@ -1122,10 +1238,14 @@
     const DEPOSIT_MIN_QTY = 10;
     const DEPOSIT_RATE = 0.5;
 
+    const SEABANK_INFO = {
+      bankName: "SeaBank Indonesia",
+      accountName: "Rangga Aji Igustira",
+      accountNumber: "901151026801"
+    };
+
     const MANUAL_STATIC_QRIS = "";
 
-    // Label kategori otomatis: jika ada kategori baru ditambahkan ke MENU_ITEMS,
-    // label & jumlahnya akan otomatis muncul di filter bar.
     const CATEGORY_META = {
       gabin: {
         filterLabel: "🍦 Gabin Ice Cream",
@@ -1142,7 +1262,7 @@
       {
         id: "gabin-cookies-cream",
         name: "Gabin Ice Cream Cookies & Cream",
-        price: 10000,
+        price: 15000,
         category: "gabin",
         tag: "🍦 Gabin • Cookies & Cream",
         tagBg: "linear-gradient(135deg, #475569, #1e293b)",
@@ -1155,7 +1275,7 @@
       {
         id: "gabin-tiramisu",
         name: "Gabin Ice Cream Tiramisu",
-        price: 10000,
+        price: 15000,
         category: "gabin",
         tag: "🍦 Gabin • Tiramisu",
         tagBg: "linear-gradient(135deg, #9d174d, #db2777)",
@@ -1168,7 +1288,7 @@
       {
         id: "gabin-cokelat-chocochip",
         name: "Gabin Ice Cream Cokelat Chocochip",
-        price: 10000,
+        price: 15000,
         category: "gabin",
         tag: "🍦 Gabin • Chocochip",
         tagBg: "linear-gradient(135deg, #5c2415, #9a3412)",
@@ -1181,7 +1301,7 @@
       {
         id: "gabin-matcha",
         name: "Gabin Ice Cream Matcha",
-        price: 10000,
+        price: 15000,
         category: "gabin",
         tag: "🍦 Gabin • Matcha",
         tagBg: "linear-gradient(135deg, #15803d, #16a34a)",
@@ -1194,7 +1314,7 @@
       {
         id: "gabin-taro-cookies",
         name: "Gabin Ice Cream Taro Cookies",
-        price: 10000,
+        price: 15000,
         category: "gabin",
         tag: "🍦 Gabin • Taro Cookies",
         tagBg: "linear-gradient(135deg, #7e22ce, #a855f7)",
@@ -1336,7 +1456,6 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Menghitung kategori & jumlah menu secara dinamis dari MENU_ITEMS
     function getCategoryCounts() {
       const counts = { all: MENU_ITEMS.length };
       for (const item of MENU_ITEMS) {
@@ -1627,8 +1746,19 @@
     });
 
     // ==========================================
-    // MENU DEPOSIT LANGSUNG, ONGKIR & FORMULIR
+    // MENU DEPOSIT LANGSUNG, SEABANK, ONGKIR & FORMULIR
     // ==========================================
+    function copySeaBankNorek() {
+      const btn = document.getElementById("btn-copy-norek");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SEABANK_INFO.accountNumber).catch(() => {});
+      }
+      btn.textContent = "✅ Tersalin!";
+      setTimeout(() => {
+        btn.textContent = "📋 Salin No. Rek";
+      }, 1800);
+    }
+
     function selectDepositMode(mode, btnEl) {
       if (btnEl && btnEl.disabled) return;
       userPickedDepositMode = true;
@@ -1680,20 +1810,30 @@
       updateOrderSummary();
     }
 
+    function syncPaymentPanels(payableNow, isDepositActive) {
+      const qrisPanel = document.getElementById("qris-panel");
+      const seabankPanel = document.getElementById("seabank-panel");
+
+      qrisPanel.style.display = selectedPayment === "QRIS / Scan QR" ? "block" : "none";
+      seabankPanel.style.display = selectedPayment === "SeaBank" ? "block" : "none";
+
+      if (selectedPayment === "QRIS / Scan QR") {
+        refreshDynamicQrDisplay(payableNow, isDepositActive);
+      }
+      if (selectedPayment === "SeaBank") {
+        const labelPrefix = isDepositActive ? "DP 50%" : "Total";
+        document.getElementById("seabank-amount-tag").textContent = `${labelPrefix}: ${formatRupiah(payableNow)}`;
+      }
+    }
+
     function selectPayment(method, btnEl) {
       if (btnEl && btnEl.disabled) return;
       selectedPayment = method;
       document.querySelectorAll(".pay-option").forEach(btn => btn.classList.remove("active"));
-      btnEl.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
 
-      const qrisPanel = document.getElementById("qris-panel");
-      if (method === "QRIS / Scan QR") {
-        qrisPanel.style.display = "block";
-        const { isDepositActive, payableNow } = getCartSummary();
-        refreshDynamicQrDisplay(payableNow, isDepositActive);
-      } else {
-        qrisPanel.style.display = "none";
-      }
+      const { isDepositActive, payableNow } = getCartSummary();
+      syncPaymentPanels(payableNow, isDepositActive);
     }
 
     function spawnSparks(e) {
@@ -1904,7 +2044,9 @@
         waSubmitBtn.textContent = "📲 Konfirmasi Pesanan & DP 50% ke WA";
 
         if (selectedPayment === "Cash / COD") {
-          selectPayment("QRIS / Scan QR", qrisBtn);
+          selectedPayment = "QRIS / Scan QR";
+          document.querySelectorAll(".pay-option").forEach(b => b.classList.remove("active"));
+          qrisBtn.classList.add("active");
         }
       } else {
         codBtn.disabled = false;
@@ -1952,9 +2094,7 @@
         ? `Scan kode QRIS di atas untuk membayar <strong>Deposit 50% (${formatRupiah(payableNow)})</strong>. Nominal otomatis terisi di aplikasi pembayaranmu, lalu lampirkan bukti transfer di WhatsApp.`
         : `Scan kode QRIS di atas dengan <strong>GoPay, DANA, OVO, ShopeePay, atau Mobile Banking</strong>. Nominal tagihan otomatis muncul di aplikasi pembayaranmu!`;
 
-      if (selectedPayment === "QRIS / Scan QR") {
-        refreshDynamicQrDisplay(payableNow, isDepositActive);
-      }
+      syncPaymentPanels(payableNow, isDepositActive);
     }
 
     function openModal() {
@@ -2028,11 +2168,16 @@
         message += `*Wilayah Ongkir:* ${selectedZoneName}\n`;
       }
       message += `*Metode Pembayaran:* ${selectedPayment}\n`;
+      if (selectedPayment === "SeaBank") {
+        message += `*Rekening SeaBank:* ${SEABANK_INFO.accountNumber} a.n. ${SEABANK_INFO.accountName}\n`;
+      }
       if (note) {
         message += `*Catatan:* ${note}\n`;
       }
 
-      if (isDepositActive) {
+      if (selectedPayment === "SeaBank") {
+        message += `\nSaya akan melampirkan *bukti transfer SeaBank* (${SEABANK_INFO.accountNumber} a.n. ${SEABANK_INFO.accountName}) sebesar *${formatRupiah(payableNow)}* di chat ini ya Kak. 🙏`;
+      } else if (isDepositActive) {
         message += `\nSaya akan melampirkan *bukti transfer Deposit 50%* sebesar *${formatRupiah(payableNow)}* via ${selectedPayment} di chat ini ya Kak. 🙏`;
       } else if (selectedPayment === "QRIS / Scan QR") {
         message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* sebesar *${formatRupiah(payableNow)}* di chat ini ya Kak. 🙏`;
