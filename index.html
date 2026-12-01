@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHOENIX DISSERT — Menu Tiramisu Sodok</title>
+  <title>PHOENIX DISSERT — Menu Tiramisu Sodok & Gabin Ice Cream</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -74,7 +74,6 @@
       z-index: 3;
     }
 
-    /* Ruang panggung khusus untuk Burung Phoenix utama mengepak di atas judul */
     .phoenix-stage-spacer {
       height: 122px;
       width: 100%;
@@ -113,7 +112,7 @@
     .hero p {
       font-size: 13.5px;
       color: rgba(255, 255, 255, 0.94);
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto 12px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
@@ -321,7 +320,7 @@
     }
 
     .card-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--primary-dark);
       margin-bottom: 4px;
@@ -664,7 +663,6 @@
       box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
     }
 
-    /* ================= MENU PILIHAN SKEMA DEPOSIT / BAYAR PENUH ================= */
     .deposit-mode-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -717,7 +715,6 @@
       background: #f5f5f4;
     }
 
-    /* ================= PILIHAN WILAYAH ONGKIR ================= */
     .zone-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -765,7 +762,6 @@
       color: #fff;
     }
 
-    /* ================= PILIHAN PEMBAYARAN & QRIS DINAMIS ================= */
     .payment-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -957,14 +953,12 @@
     <canvas id="phoenix-sky-canvas"></canvas>
 
     <div class="hero-content">
-      <!-- Area Terbang & Kepakan Sayap Burung Phoenix Utama -->
       <div class="phoenix-stage-spacer" aria-hidden="true"></div>
 
-      <div class="badge-top">🔥 Tiramisu Sodok • Fresh Homemade</div>
+      <div class="badge-top">🔥 Tiramisu Sodok & Gabin Ice Cream • Fresh Homemade</div>
       <h1>PHOENIX DISSERT</h1>
-      <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
-      
-      <!-- Spanduk Utama Partai Kecil & Besar -->
+      <p>Nikmati lembutnya Tiramisu Sodok dan Gabin Ice Cream aneka rasa segar. Pilih varian favoritmu di bawah ini!</p>
+
       <div class="bulk-banner">🎉 MENERIMA PESANAN PARTAI KECIL DAN BESAR 🎉</div>
 
       <div class="store-meta">
@@ -976,7 +970,6 @@
   </header>
 
   <main class="container">
-    <!-- Info Ketentuan Pesanan Partai -->
     <div class="info-strip">
       <span>🎂 <strong>MENERIMA PESANAN PARTAI KECIL DAN BESAR</strong> (Acara, Arisan, Ulang Tahun, Kantor)</span>
       <span>⚠️ Pemesanan <strong>di atas 10 porsi</strong> wajib melakukan <strong>Deposit 50%</strong></span>
@@ -984,15 +977,14 @@
 
     <!-- Filter Kategori -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterMenu('all', this)">✨ Semua Varian (6)</button>
-      <button class="filter-btn" onclick="filterMenu('bestseller', this)">🔥 Best Seller</button>
-      <button class="filter-btn" onclick="filterMenu('fruity', this)">🍓 Segar & Buah</button>
-      <button class="filter-btn" onclick="filterMenu('classic', this)">🍫 Cokelat & Biskuit</button>
+      <button class="filter-btn active" onclick="filterMenu('all', this)">✨ Semua Menu (12)</button>
+      <button class="filter-btn" onclick="filterMenu('gabin', this)">🍦 Gabin Ice Cream (6)</button>
+      <button class="filter-btn" onclick="filterMenu('tiramisu', this)">🍰 Tiramisu Sodok (6)</button>
     </div>
 
     <div class="section-title">
-      <h2>Menu Tiramisu Sodok</h2>
-      <span id="menu-count">6 Menu Tersedia</span>
+      <h2 id="section-heading">Semua Menu</h2>
+      <span id="menu-count">12 Menu Tersedia</span>
     </div>
 
     <!-- Grid Menu -->
@@ -1002,7 +994,7 @@
   <!-- Floating Cart Bar -->
   <div class="cart-bar" id="cart-bar" onclick="openModal()">
     <div class="cart-info">
-      <small id="cart-qty-text">0 Box dipilih</small>
+      <small id="cart-qty-text">0 Porsi dipilih</small>
       <strong id="cart-total-text">Rp 0</strong>
     </div>
     <div class="cart-cta">
@@ -1018,7 +1010,6 @@
         <button class="close-btn" onclick="closeModal()">×</button>
       </div>
 
-      <!-- Notifikasi Wajib Deposit 50% jika > 10 Porsi -->
       <div class="deposit-alert" id="deposit-alert-box" style="display: none;">
         <strong>⚠️ Ketentuan Pesanan Partai (> 10 Porsi)</strong>
         Pesanan kamu berjumlah <span id="alert-qty-count">0</span> porsi. Pesanan di atas 10 porsi otomatis menggunakan skema <b>Deposit 50%</b> di awal (via QRIS atau Transfer).
@@ -1027,7 +1018,6 @@
       <div class="order-summary" id="modal-items"></div>
 
       <form id="order-form" onsubmit="sendToWhatsApp(event)">
-        <!-- MENU DEPOSIT LANGSUNG SAAT KONFIRMASI PESANAN -->
         <div class="form-group">
           <label>Menu Pembayaran & Deposit *</label>
           <div class="deposit-mode-grid">
@@ -1051,7 +1041,6 @@
           </select>
         </div>
 
-        <!-- Pilihan Wilayah Ongkir -->
         <div class="form-group" id="shipping-zone-group">
           <label>Pilih Wilayah Pengiriman (Ongkir) *</label>
           <div class="zone-grid">
@@ -1077,7 +1066,6 @@
           <span class="form-hint">Ongkir otomatis menyesuaikan jika kecamatan ditulis di alamat (misal: Batam Center = Rp 20.000).</span>
         </div>
 
-        <!-- Menu Metode Pembayaran & QR Dinamis -->
         <div class="form-group">
           <label id="payment-label">Metode Pembayaran *</label>
           <div class="payment-grid">
@@ -1098,7 +1086,6 @@
             * Cash / COD penuh tidak tersedia saat menggunakan skema Deposit 50%. Silakan bayar Deposit via QRIS atau Transfer.
           </span>
 
-          <!-- Panel Pembayaran QRIS Dinamis -->
           <div class="qris-box" id="qris-panel">
             <div class="qris-header">SCAN QRIS PEMBAYARAN</div>
             <div id="qris-dynamic-status" class="qris-auto-badge">✅ Nominal Otomatis Terisi di Aplikasi</div>
@@ -1135,19 +1122,113 @@
     // PENGATURAN TOKO & DAFTAR MENU
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
-    const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
+    const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span)
     const DEPOSIT_MIN_QTY = 10; // Di atas 10 porsi wajib deposit 50%
     const DEPOSIT_RATE = 0.5;   // 50%
 
     const MANUAL_STATIC_QRIS = "";
 
     const MENU_ITEMS = [
+      // ================= GABIN ICE CREAM (DARI FOTO YANG DIUPLOAD) =================
+      {
+        id: "gabin-cookies-cream",
+        name: "Gabin Ice Cream Cookies & Cream",
+        price: 10000,
+        category: "gabin",
+        tag: "🍦 Gabin • Cookies & Cream",
+        tagBg: "linear-gradient(135deg, #475569, #1e293b)",
+        accentColor: "#334155",
+        borderColor: "#cbd5e1",
+        image: "21246.jpg",
+        fallbackColor: "#475569",
+        desc: "Lembutnya es cream dengan cookies & cream diapit biskuit gabin renyah[span_14](start_span)[span_14](end_span)."
+      },
+      {
+        id: "gabin-tiramisu",
+        name: "Gabin Ice Cream Tiramisu",
+        price: 10000,
+        category: "gabin",
+        tag: "🍦 Gabin • Tiramisu",
+        tagBg: "linear-gradient(135deg, #9d174d, #db2777)",
+        accentColor: "#be185d",
+        borderColor: "#fbcfe8",
+        image: "21244.jpg",
+        fallbackColor: "#b45309",
+        desc: "Lembutnya es cream dengan rasa tiramisu harum kopi & cokelat di antara gabin[span_15](start_span)[span_15](end_span)."
+      },
+      {
+        id: "gabin-cokelat-chocochip",
+        name: "Gabin Ice Cream Cokelat Chocochip",
+        price: 10000,
+        category: "gabin",
+        tag: "🍦 Gabin • Chocochip",
+        tagBg: "linear-gradient(135deg, #5c2415, #9a3412)",
+        accentColor: "#7c2d12",
+        borderColor: "#fed7aa",
+        image: "21242.jpg",
+        fallbackColor: "#7c2d12",
+        desc: "Lembutnya es cream dengan rasa cokelat chocochip bertabur butiran cokelat lezat[span_16](start_span)[span_16](end_span)."
+      },
+      {
+        id: "gabin-matcha",
+        name: "Gabin Ice Cream Matcha",
+        price: 10000,
+        category: "gabin",
+        tag: "🍦 Gabin • Matcha",
+        tagBg: "linear-gradient(135deg, #15803d, #16a34a)",
+        accentColor: "#15803d",
+        borderColor: "#bbf7d0",
+        image: "21238.jpg",
+        fallbackColor: "#15803d",
+        desc: "Lembutnya es cream dengan rasa matcha hijau segar berpadu biskuit gabin gurih[span_17](start_span)[span_17](end_span)."
+      },
+      {
+        id: "gabin-taro-cookies",
+        name: "Gabin Ice Cream Taro Cookies",
+        price: 10000,
+        category: "gabin",
+        tag: "🍦 Gabin • Taro Cookies",
+        tagBg: "linear-gradient(135deg, #7e22ce, #a855f7)",
+        accentColor: "#7e22ce",
+        borderColor: "#e9d5ff",
+        image: "21240.jpg",
+        fallbackColor: "#7e22ce",
+        desc: "Lembutnya es cream dengan rasa taro cookies ungu manis lembut dan remahan cookies[span_18](start_span)[span_18](end_span)."
+      },
+      {
+        id: "gabin-mangga",
+        name: "Gabin Ice Cream Mangga",
+        price: 12000,
+        category: "gabin",
+        tag: "🍦 Gabin • Mangga",
+        tagBg: "linear-gradient(135deg, #b45309, #d97706)",
+        accentColor: "#b45309",
+        borderColor: "#fde68a",
+        image: "21236.jpg",
+        fallbackColor: "#d97706",
+        desc: "Lembutnya es cream dengan rasa mangga manis segar dan dingin di setiap gigitan[span_19](start_span)[span_19](end_span)."
+      },
+      {
+        id: "gabin-strawberry",
+        name: "Gabin Ice Cream Strawberry",
+        price: 12000,
+        category: "gabin",
+        tag: "🍦 Gabin • Strawberry",
+        tagBg: "linear-gradient(135deg, #be185d, #ec4899)",
+        accentColor: "#be185d",
+        borderColor: "#fbcfe8",
+        image: "21234.jpg",
+        fallbackColor: "#db2777",
+        desc: "Lembutnya es cream dengan rasa strawberry segar manis asam yang menyegarkan[span_20](start_span)[span_20](end_span)."
+      },
+
+      // ================= TIRAMISU SODOK =================
       {
         id: "matcha-micu",
-        name: "Matcha Micu",
+        name: "Tiramisu Sodok Matcha Micu",
         price: 25000,
-        category: "bestseller",
-        tag: "🍵 Best Seller",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Matcha",
         tagBg: "linear-gradient(135deg, #15803d, #22c55e)",
         accentColor: "#15803d",
         borderColor: "#bbf7d0",
@@ -1157,10 +1238,10 @@
       },
       {
         id: "cookies-cream",
-        name: "Cookies & Cream",
+        name: "Tiramisu Sodok Cookies & Cream",
         price: 25000,
-        category: "classic",
-        tag: "🍪 Favorit",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Cookies",
         tagBg: "linear-gradient(135deg, #3730a3, #6366f1)",
         accentColor: "#4338ca",
         borderColor: "#c7d2fe",
@@ -1170,10 +1251,10 @@
       },
       {
         id: "biscoff-lotus",
-        name: "Biscoff Lotus",
+        name: "Tiramisu Sodok Biscoff Lotus",
         price: 25000,
-        category: "bestseller",
-        tag: "✨ Premium",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Lotus",
         tagBg: "linear-gradient(135deg, #b45309, #f59e0b)",
         accentColor: "#b45309",
         borderColor: "#fde68a",
@@ -1183,10 +1264,10 @@
       },
       {
         id: "classic-choco",
-        name: "Classic Choco",
+        name: "Tiramisu Sodok Classic Choco",
         price: 25000,
-        category: "classic",
-        tag: "🍫 Klasik",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Choco",
         tagBg: "linear-gradient(135deg, #7c2d12, #c2410c)",
         accentColor: "#9a3412",
         borderColor: "#fed7aa",
@@ -1196,10 +1277,10 @@
       },
       {
         id: "stroberi-misu",
-        name: "Stroberi Misu",
+        name: "Tiramisu Sodok Stroberi Misu",
         price: 25000,
-        category: "fruity",
-        tag: "🍓 Fresh Fruit",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Stroberi",
         tagBg: "linear-gradient(135deg, #be123c, #f43f5e)",
         accentColor: "#be123c",
         borderColor: "#fecdd3",
@@ -1209,10 +1290,10 @@
       },
       {
         id: "creamy-mango",
-        name: "Creamy Mango",
+        name: "Tiramisu Sodok Creamy Mango",
         price: 25000,
-        category: "fruity",
-        tag: "🥭 Segar",
+        category: "tiramisu",
+        tag: "🍰 Tiramisu • Mango",
         tagBg: "linear-gradient(135deg, #d97706, #fbbf24)",
         accentColor: "#d97706",
         borderColor: "#fef08a",
@@ -1225,7 +1306,7 @@
     let cart = {};
     let currentFilter = "all";
     let selectedPayment = "QRIS / Scan QR";
-    let depositMode = "full"; // "full" atau "deposit"
+    let depositMode = "full";
     let userPickedDepositMode = false;
     let selectedZoneName = "Wilayah Batu Aji & Sekitarnya";
     let selectedShippingCost = 10000;
@@ -1240,14 +1321,14 @@
     function createFallbackSVG(title, bgColor) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
         <rect width="100%" height="100%" fill="${bgColor}"/>
-        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">${title}</text>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">${title}</text>
         <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="16">${STORE_NAME}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     // ==========================================
-    // KONVERTER QRIS STATIS -> QRIS DINAMIS (NOMINAL OTOMATIS)
+    // KONVERTER QRIS STATIS -> QRIS DINAMIS
     // ==========================================
     function crc16ccitt(str) {
       let crc = 0xFFFF;
@@ -1412,7 +1493,7 @@
       grad.addColorStop(0, "#991b1b");
       grad.addColorStop(1, "#ea580c");
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 600, 92);
+      ctx.fillRect(0, 0, card.width, 92);
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 26px sans-serif";
@@ -1532,11 +1613,7 @@
     function handleOrderTypeChange() {
       const orderType = document.getElementById("order-type").value;
       const zoneGroup = document.getElementById("shipping-zone-group");
-      if (orderType === "Delivery / Kurir") {
-        zoneGroup.style.display = "block";
-      } else {
-        zoneGroup.style.display = "none";
-      }
+      zoneGroup.style.display = orderType === "Delivery / Kurir" ? "block" : "none";
       updateOrderSummary();
     }
 
@@ -1580,6 +1657,13 @@
         ? MENU_ITEMS
         : MENU_ITEMS.filter(item => item.category === currentFilter);
 
+      const headingMap = {
+        all: "Semua Menu",
+        gabin: "Gabin Ice Cream",
+        tiramisu: "Tiramisu Sodok"
+      };
+
+      document.getElementById("section-heading").textContent = headingMap[currentFilter] || "Menu";
       document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
 
       grid.innerHTML = filtered.map((item, idx) => {
@@ -1587,7 +1671,7 @@
         const fallback = createFallbackSVG(item.name, item.fallbackColor);
 
         return `
-          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg: ${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay: ${idx * 0.06}s;">
+          <article class="card" style="--card-border: ${item.borderColor}; --tag-bg: ${item.tagBg}; --accent-color: ${item.accentColor}; animation-delay: ${idx * 0.04}s;">
             <div class="card-img-wrap">
               <span class="card-tag">${item.tag}</span>
               <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';" />
@@ -1709,7 +1793,6 @@
 
       if (items.length === 0) return;
 
-      // Update tombol pilihan Bayar Penuh vs Deposit 50%
       const fullBtn = document.getElementById("mode-btn-full");
       const dpBtn = document.getElementById("mode-btn-dp");
       const modeHint = document.getElementById("deposit-mode-hint");
@@ -1851,7 +1934,7 @@
         .map(i => `• ${i.name} (${i.qty}x) = ${formatRupiah(i.subtotal)}`)
         .join("\n");
 
-      let message = `Halo Kak, saya mau pesan *Tiramisu Sodok* di *${STORE_NAME}* 🔥🍰\n`;
+      let message = `Halo Kak, saya mau pesan di *${STORE_NAME}* 🔥🍰🍦\n`;
       if (isMandatoryDeposit) {
         message += `_(Pesanan Partai: ${totalQty} Porsi)_\n`;
       }
@@ -1942,14 +2025,13 @@
         });
       }
 
-      // Menggambar sayap burung phoenix berlapis bulu api realistis
       function drawPhoenixWing(side, flapAngle, wingSpan) {
         ctx.save();
         ctx.scale(side, 1);
 
         const primaryFeathers = 14;
         for (let i = primaryFeathers - 1; i >= 0; i--) {
-          const ratio = i / (primaryFeathers - 1); // 0 = pangkal, 1 = ujung sayap luar
+          const ratio = i / (primaryFeathers - 1);
           const spreadAngle = -0.35 + ratio * 1.18 + Math.sin(flapAngle - ratio * 0.65) * 0.42;
           const length = wingSpan * (0.48 + Math.sin(ratio * Math.PI * 0.72) * 0.56);
           const rootX = 8 + ratio * 18;
@@ -1959,7 +2041,6 @@
           ctx.translate(rootX, rootY);
           ctx.rotate(spreadAngle);
 
-          // Gradasi warna bulu api dari putih-emas di pangkal ke jingga-merah di ujung
           const grad = ctx.createLinearGradient(0, 0, length, 0);
           grad.addColorStop(0, "rgba(255, 251, 235, 0.98)");
           grad.addColorStop(0.28, "rgba(253, 224, 71, 0.95)");
@@ -1974,7 +2055,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Tulang bulu bercahaya
           ctx.strokeStyle = "rgba(254, 249, 195, 0.75)";
           ctx.lineWidth = 0.8;
           ctx.beginPath();
@@ -1985,7 +2065,6 @@
           ctx.restore();
         }
 
-        // Lapisan bulu penutup sayap atas (secondary coverts)
         for (let j = 0; j < 8; j++) {
           const r = j / 7;
           const ang = -0.25 + r * 0.95 + Math.sin(flapAngle - r * 0.4) * 0.35;
@@ -2009,7 +2088,6 @@
         ctx.restore();
       }
 
-      // Menggambar ekor bulu panjang phoenix bergelombang
       function drawPhoenixTail(cx, cy, time) {
         const plumes = 5;
         for (let p = 0; p < plumes; p++) {
@@ -2039,7 +2117,6 @@
           ctx.quadraticCurveTo(cp1X, cp1Y, endX, endY);
           ctx.stroke();
 
-          // Mata bulu emas di ujung ekor phoenix
           if (Math.random() < 0.35) {
             spawnTrail(endX, endY, (Math.random() - 0.5) * 0.6, 0.4, 2.2, 42);
           }
@@ -2050,7 +2127,6 @@
         }
       }
 
-      // Menggambar Burung Phoenix Utama yang Gagah di Tengah Atas
       function drawMainPhoenix(cx, cy, time) {
         const hoverY = Math.sin(time * 3.2) * 6;
         const hoverX = Math.cos(time * 1.8) * 8;
@@ -2062,7 +2138,6 @@
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
 
-        // Aura cahaya api di belakang burung phoenix
         const aura = ctx.createRadialGradient(px, py, 6, px, py, wingSpan * 1.15);
         aura.addColorStop(0, "rgba(254, 240, 138, 0.42)");
         aura.addColorStop(0.45, "rgba(249, 115, 22, 0.22)");
@@ -2072,17 +2147,14 @@
         ctx.arc(px, py, wingSpan * 1.15, 0, Math.PI * 2);
         ctx.fill();
 
-        // Ekor panjang berkibar
         drawPhoenixTail(px, py, time);
 
-        // Sayap Kiri & Kanan
         ctx.save();
         ctx.translate(px, py);
         drawPhoenixWing(1, flap, wingSpan);
         drawPhoenixWing(-1, flap, wingSpan);
         ctx.restore();
 
-        // Tubuh, Leher & Jambul Mahkota Phoenix
         const bodyGrad = ctx.createLinearGradient(px, py - 28, px, py + 22);
         bodyGrad.addColorStop(0, "#ffffff");
         bodyGrad.addColorStop(0.35, "#fef08a");
@@ -2096,7 +2168,6 @@
         ctx.bezierCurveTo(px - 11, py + 4, px - 9, py - 14, px, py - 24);
         ctx.fill();
 
-        // Tiga helai jambul mahkota api di kepala
         for (let c = -1; c <= 1; c++) {
           const crestSway = Math.sin(time * 6 + c) * 2.5;
           ctx.strokeStyle = "#fef08a";
@@ -2108,7 +2179,6 @@
           ctx.stroke();
         }
 
-        // Paruh & Mata Bercahaya
         ctx.fillStyle = "#fde047";
         ctx.beginPath();
         ctx.moveTo(px - 2.5, py - 20);
@@ -2117,7 +2187,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Percikan api dari ujung sayap saat mengepak
         if (Math.random() < 0.65) {
           const side = Math.random() > 0.5 ? 1 : -1;
           const tipX = px + side * (wingSpan * (0.75 + Math.cos(flap) * 0.15));
@@ -2128,7 +2197,6 @@
         ctx.restore();
       }
 
-      // Burung Phoenix kedua yang terbang melintas cepat di latar langit
       function drawSkyPhoenix(time) {
         const cycle = (time * 0.14) % 1;
         const sx = -80 + cycle * (width + 160);
@@ -2140,10 +2208,8 @@
         ctx.translate(sx, sy);
         ctx.rotate(Math.cos(cycle * Math.PI * 2.5) * 0.18);
 
-        // Jejak api melintas
         spawnTrail(sx - 12, sy, -1.4, (Math.random() - 0.5) * 0.5, 3.2, 28);
 
-        // Sayap burung melintas
         const wingY = Math.sin(flap) * 14;
         const g = ctx.createLinearGradient(-28, 0, 18, 0);
         g.addColorStop(0, "rgba(234, 88, 12, 0)");
@@ -2165,7 +2231,6 @@
         t += 0.016;
         ctx.clearRect(0, 0, width, height);
 
-        // 1. Partikel bara api naik di latar belakang
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
         for (const e of embers) {
@@ -2182,7 +2247,6 @@
           ctx.fill();
         }
 
-        // 2. Jejak partikel api dari kepakan sayap & ekor
         for (let i = trailParticles.length - 1; i >= 0; i--) {
           const p = trailParticles[i];
           p.x += p.vx;
@@ -2200,10 +2264,7 @@
         }
         ctx.restore();
 
-        // 3. Burung Phoenix kecil melintas cepat di langit
         drawSkyPhoenix(t);
-
-        // 4. Burung Phoenix Utama yang gagah di tengah atas
         drawMainPhoenix(width / 2, 74, t);
 
         requestAnimationFrame(animate);
