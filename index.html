@@ -74,7 +74,6 @@
       z-index: 1;
     }
 
-    /* Burung Phoenix Terbang Melintas */
     .soaring-phoenix {
       position: absolute;
       top: 14px;
@@ -106,7 +105,6 @@
       }
     }
 
-    /* Emblem Burung Phoenix Utama di Atas Judul */
     .phoenix-emblem-wrap {
       position: relative;
       z-index: 3;
@@ -530,7 +528,7 @@
       border-top-right-radius: 28px;
       border-top: 3px solid var(--fire-orange);
       padding: 22px 20px 26px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
       animation: slideUp 0.25s ease;
     }
@@ -551,8 +549,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1.5px solid #ffedd5;
     }
 
@@ -579,7 +577,7 @@
       border: 1.5px solid #fed7aa;
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .order-item {
@@ -587,7 +585,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13.5px;
-      padding: 6px 0;
+      padding: 5px 0;
       border-bottom: 1px dashed #fdba74;
     }
 
@@ -601,8 +599,8 @@
       font-weight: 800;
       font-size: 15.5px;
       color: var(--primary);
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1.5px solid #fdba74;
     }
 
@@ -647,6 +645,125 @@
       box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
     }
 
+    /* ================= PILIHAN PEMBAYARAN & QRIS CARD ================= */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pay-option {
+      border: 1.5px solid #fed7aa;
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pay-option span {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 2px;
+    }
+
+    .pay-option.active {
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border-color: var(--fire-orange);
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.18);
+    }
+
+    .qris-box {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      border: 2px dashed #f97316;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      animation: fadeInQr 0.25s ease;
+    }
+
+    @keyframes fadeInQr {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .qris-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .qris-merchant {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .qris-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ea580c;
+      margin: 2px 0 10px;
+    }
+
+    .qris-img-frame {
+      width: 195px;
+      height: 195px;
+      margin: 0 auto 10px;
+      padding: 8px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1.5px solid #fed7aa;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qris-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .btn-save-qr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .qris-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     .btn-wa-submit {
       width: 100%;
       background: linear-gradient(135deg, #22c55e, #15803d);
@@ -667,7 +784,6 @@
       filter: brightness(1.06);
     }
 
-    /* Spark Burst saat Klik Pilih */
     .click-spark {
       position: fixed;
       width: 8px;
@@ -699,20 +815,14 @@
           <stop offset="100%" stop-color="#dc2626" />
         </linearGradient>
       </defs>
-      <!-- Ekor Api -->
       <path class="phoenix-tail" d="M38 52 C20 56, 8 48, 2 62 C16 60, 26 64, 36 58 C22 68, 10 72, 4 82 C20 76, 32 70, 44 60 Z" fill="url(#flyFire)" />
-      <!-- Sayap Belakang -->
       <path class="wing-left" d="M55 44 C42 20, 22 10, 12 16 C24 26, 30 36, 44 46 Z" fill="#fb923c" />
-      <!-- Badan & Kepala -->
       <path d="M40 54 C54 44, 74 38, 94 34 C100 32, 106 34, 110 38 C104 40, 99 42, 95 45 C82 52, 62 58, 40 54 Z" fill="url(#flyFire)" />
-      <!-- Jambul -->
       <path d="M94 34 C88 26, 80 24, 75 26 C82 29, 87 32, 90 35 Z" fill="#fef08a" />
-      <!-- Sayap Depan -->
       <path class="wing-right" d="M62 46 C50 18, 34 4, 18 6 C30 22, 38 36, 50 50 Z" fill="url(#flyFire)" />
     </svg>
 
     <div class="hero-content">
-      <!-- Emblem Burung Phoenix Utama -->
       <div class="phoenix-emblem-wrap" aria-hidden="true">
         <svg width="96" height="78" viewBox="0 0 100 84" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -727,19 +837,15 @@
               <stop offset="100%" stop-color="#b91c1c" />
             </linearGradient>
           </defs>
-          <!-- Sayap Kiri -->
           <g class="wing-left">
             <path d="M47 45 C32 22, 12 12, 4 18 C12 28, 16 33, 8 34 C18 40, 26 42, 18 46 C28 49, 38 49, 46 48 Z" fill="url(#wingGold)" />
           </g>
-          <!-- Sayap Kanan -->
           <g class="wing-right">
             <path d="M53 45 C68 22, 88 12, 96 18 C88 28, 84 33, 92 34 C82 40, 74 42, 82 46 C72 49, 62 49, 54 48 Z" fill="url(#wingGold)" />
           </g>
-          <!-- Ekor Phoenix -->
           <g class="phoenix-tail">
             <path d="M46 54 C42 66, 36 74, 34 80 C41 75, 45 68, 48 60 L50 82 L52 60 C55 68, 59 75, 66 80 C64 74, 58 66, 54 54 Z" fill="url(#phoenixGrad)" />
           </g>
-          <!-- Badan, Leher & Jambul Api -->
           <path d="M50 10 C47 16, 48 21, 50 24 C52 21, 53 16, 50 10 Z" fill="#fef08a" />
           <path d="M45 14 C44 19, 46 23, 48 25 C47 21, 46 17, 45 14 Z" fill="#fde047" />
           <path d="M55 14 C56 19, 54 23, 52 25 C53 21, 54 17, 55 14 Z" fill="#fde047" />
@@ -752,7 +858,7 @@
       <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian favoritmu di bawah ini!</p>
       <div class="store-meta">
         <span>📍 Batu Aji, Batam</span>
-        <span>📲 Order Cepat via WhatsApp</span>
+        <span>📲 Order & QRIS Instan</span>
       </div>
     </div>
   </header>
@@ -816,13 +922,39 @@
           </select>
         </div>
 
+        <!-- Menu Metode Pembayaran & QR -->
         <div class="form-group">
-          <label for="payment-method">Metode Pembayaran</label>
-          <select id="payment-method">
-            <option value="Cash / COD">Cash / COD</option>
-            <option value="QRIS">QRIS</option>
-            <option value="Transfer / E-Wallet">Transfer / E-Wallet</option>
-          </select>
+          <label>Metode Pembayaran *</label>
+          <div class="payment-grid">
+            <button type="button" class="pay-option active" onclick="selectPayment('QRIS / Scan QR', this)">
+              <span>📱</span>
+              QRIS / QR
+            </button>
+            <button type="button" class="pay-option" onclick="selectPayment('Cash / COD', this)">
+              <span>💵</span>
+              Cash / COD
+            </button>
+            <button type="button" class="pay-option" onclick="selectPayment('Transfer / E-Wallet', this)">
+              <span>🏦</span>
+              Transfer
+            </button>
+          </div>
+
+          <!-- Panel Pembayaran QR -->
+          <div class="qris-box" id="qris-panel">
+            <div class="qris-header">SCAN QRIS PEMBAYARAN</div>
+            <div class="qris-merchant">PHOENIX DISSERT</div>
+            <div class="qris-amount" id="qris-amount">Rp 0</div>
+            <div class="qris-img-frame">
+              <img id="qris-img" src="qris.jpg" alt="Kode QR Pembayaran PHOENIX DISSERT" />
+            </div>
+            <a id="download-qr-btn" href="qris.jpg" download="QRIS-PHOENIX-DISSERT.jpg" class="btn-save-qr">
+              ⬇️ Simpan Kode QR
+            </a>
+            <p class="qris-note">
+              Scan kode QR di atas menggunakan GoPay, DANA, OVO, ShopeePay, atau Mobile Banking sesuai total tagihan, lalu kirim bukti bayar di WhatsApp.
+            </p>
+          </div>
         </div>
 
         <div class="form-group">
@@ -843,6 +975,7 @@
     // ==========================================
     const STORE_NAME = "PHOENIX DISSERT";
     const WHATSAPP_NUMBER = "6288986096048"; // Nomor WA: 0889-8609-6048
+    const QR_IMAGE_FILE = "qris.jpg"; // Upload foto QRIS Anda di GitHub dengan nama qris.jpg
 
     const MENU_ITEMS = [
       {
@@ -927,6 +1060,7 @@
 
     let cart = {};
     let currentFilter = "all";
+    let selectedPayment = "QRIS / Scan QR";
 
     function formatRupiah(angka) {
       return "Rp " + angka.toLocaleString("id-ID");
@@ -941,7 +1075,46 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Efek percikan warna saat tombol ditekan
+    // Fallback SVG QR jika file qris.jpg belum diunggah ke GitHub
+    (function setupQrFallback() {
+      const qrImg = document.getElementById("qris-img");
+      const dlBtn = document.getElementById("download-qr-btn");
+      const fallbackQrSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" fill="#ffffff"/>
+        <rect x="16" y="16" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
+        <rect x="30" y="30" width="28" height="28" rx="3" fill="#1e1b18"/>
+        <rect x="168" y="16" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
+        <rect x="182" y="30" width="28" height="28" rx="3" fill="#1e1b18"/>
+        <rect x="16" y="168" width="56" height="56" rx="8" fill="none" stroke="#1e1b18" stroke-width="8"/>
+        <rect x="30" y="182" width="28" height="28" rx="3" fill="#1e1b18"/>
+        <path d="M92 20h16v16H92zm32 0h16v32h-16zm-32 32h16v16H92zM20 92h32v16H20zm48 0h16v32H68zm32 16h40v16h-40zm56-16h16v32h-16zm32 0h32v16h-32zM92 140h16v32H92zm32 16h32v16h-32zm48-16h16v48h-16zm32 32h16v32h-16zm-112 32h48v16H92zm64 0h16v16h-16z" fill="#1e1b18"/>
+        <rect x="74" y="102" width="92" height="36" rx="8" fill="#dc2626"/>
+        <text x="120" y="118" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">QRIS</text>
+        <text x="120" y="131" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="8" font-weight="bold">PHOENIX DISSERT</text>
+      </svg>`;
+      const fallbackUri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(fallbackQrSvg);
+
+      qrImg.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackUri;
+        dlBtn.href = fallbackUri;
+        dlBtn.download = "QRIS-PHOENIX-DISSERT.svg";
+      };
+    })();
+
+    function selectPayment(method, btnEl) {
+      selectedPayment = method;
+      document.querySelectorAll(".pay-option").forEach(btn => btn.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      const qrisPanel = document.getElementById("qris-panel");
+      if (method === "QRIS / Scan QR") {
+        qrisPanel.style.display = "block";
+      } else {
+        qrisPanel.style.display = "none";
+      }
+    }
+
     function spawnSparks(e) {
       if (!e || !e.clientX) return;
       const colors = ["#fde047", "#f97316", "#f43f5e", "#22c55e", "#fbbf24"];
@@ -1065,6 +1238,7 @@
         </div>
       `;
 
+      document.getElementById("qris-amount").textContent = formatRupiah(totalPrice);
       document.getElementById("checkout-modal").classList.add("open");
     }
 
@@ -1084,7 +1258,6 @@
       const name = document.getElementById("cust-name").value.trim();
       const address = document.getElementById("cust-address").value.trim();
       const orderType = document.getElementById("order-type").value;
-      const payment = document.getElementById("payment-method").value;
       const note = document.getElementById("cust-note").value.trim();
 
       const itemLines = items
@@ -1098,11 +1271,15 @@
       message += `*Nama:* ${name}\n`;
       message += `*Alamat Lengkap:* ${address}\n`;
       message += `*Pengambilan:* ${orderType}\n`;
-      message += `*Pembayaran:* ${payment}\n`;
+      message += `*Pembayaran:* ${selectedPayment}\n`;
       if (note) {
         message += `*Catatan:* ${note}\n`;
       }
-      message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
+      if (selectedPayment === "QRIS / Scan QR") {
+        message += `\nSaya sudah/akan melampirkan *bukti transfer QRIS* di chat ini ya Kak. 🙏`;
+      } else {
+        message += `\nMohon konfirmasinya ya Kak, terima kasih! 🙏`;
+      }
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank");
