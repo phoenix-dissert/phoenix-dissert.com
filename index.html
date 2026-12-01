@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX DISSERT — Menu Tiramisu Sodok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --primary: #4a2c2a;
+      --primary-light: #6d4340;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #291d1b;
+      --muted: #786865;
+      --border: #efe5dc;
+      --wa: #25d366;
+      --wa-dark: #1ebe5d;
+      --shadow: 0 10px 25px -5px rgba(74, 44, 42, 0.08), 0 4px 10px -2px rgba(74, 44, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 110px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(135deg, #3e2220 0%, #5c3633 60%, #7c4a3a 100%);
+      color: #fff;
+      padding: 28px 20px 34px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(62, 34, 32, 0.18);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 440px;
+      margin: 0 auto 14px;
+    }
+
+    .store-meta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .store-meta span {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 18px 0 6px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(74, 44, 42, 0.2);
+    }
+
+    /* Section Header */
+    .section-title {
+      margin: 14px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-title span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    /* Menu Card */
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f3e9e1;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(62, 34, 32, 0.88);
+      backdrop-filter: blur(4px);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-light);
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 12px;
+      border: 1px solid #fcd34d;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      font-size: 13px;
+      font-weight: 800;
+      min-width: 16px;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      width: calc(100% - 32px);
+      max-width: 600px;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 32px rgba(41, 29, 27, 0.35);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 90;
+      cursor: pointer;
+    }
+
+    .cart-bar.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cart-info small {
+      display: block;
+      font-size: 11.5px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .cart-info strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cart-cta {
+      background: var(--wa);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 16, 14, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 500px;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 22px 20px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+
+    @media (min-width: 600px) {
+      .modal {
+        border-radius: 26px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .order-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--primary);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-wa-submit {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+      transition: background 0.2s;
+    }
+
+    .btn-wa-submit:hover {
+      background: var(--wa-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="badge-top">🍰 Tiramisu Sodok • Fresh Homemade</div>
+    <h1>PHOENIX DISSERT</h1>
+    <p>Lumer di setiap sendokan dengan krim lembut premium dan topping melimpah. Pilih varian Tiramisu Sodok favoritmu di bawah ini!</p>
+    <div class="store-meta">
+      <span>📍 Batu Aji, Batam</span>
+      <span>📲 Order Cepat via WhatsApp</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filter Kategori -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMenu('all', this)">Semua Varian (6)</button>
+      <button class="filter-btn" onclick="filterMenu('bestseller', this)">🔥 Best Seller</button>
+      <button class="filter-btn" onclick="filterMenu('fruity', this)">🍓 Segar & Buah</button>
+      <button class="filter-btn" onclick="filterMenu('classic', this)">🍫 Cokelat & Biskuit</button>
+    </div>
+
+    <div class="section-title">
+      <h2>Menu Tiramisu Sodok</h2>
+      <span id="menu-count">6 Menu Tersedia</span>
+    </div>
+
+    <!-- Grid Menu -->
+    <section class="menu-grid" id="menu-grid"></section>
+  </main>
+
+  <!-- Floating Cart Bar -->
+  <div class="cart-bar" id="cart-bar" onclick="openModal()">
+    <div class="cart-info">
+      <small id="cart-qty-text">0 Box dipilih</small>
+      <strong id="cart-total-text">Rp 0</strong>
+    </div>
+    <div class="cart-cta">
+      Konfirmasi WA →
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div class="modal-backdrop" id="checkout-modal" onclick="closeModalOnOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Konfirmasi Pesanan</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="order-summary" id="modal-items"></div>
+
+      <form id="order-form" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="cust-name">Nama Pemesan *</label>
+          <input type="text" id="cust-name" placeholder="Contoh: Rina" required />
+        </div>
+
+        <div class="form-group">
+          <label for="order-type">Metode Pengambilan *</label>
+          <select id="order-type" onchange="toggleAddress()">
+            <option value="Ambil di Tempat">Ambil di Tempat</option>
+            <option value="Delivery / Kurir">Delivery / Kurir</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="address-group" style="display: none;">
+          <label for="cust-address">Alamat Lengkap / Patokan *</label>
+          <textarea id="cust-address" rows="2" placeholder="Tulis alamat pengiriman atau shareloc di WA"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="payment-method">Metode Pembayaran</label>
+          <select id="payment-method">
+            <option value="Cash / COD">Cash / COD</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer / E-Wallet">Transfer / E-Wallet</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cust-note">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="cust-note" placeholder="Contoh: Tambah sendok, titip di pos, dll." />
+        </div>
+
+        <button type="submit" class="btn-wa-submit">
+          📲 Kirim Pesanan ke WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // PENGATURAN TOKO & DAFTAR MENU
+    // ==========================================
+    const STORE_NAME = "PHOENIX DISSERT";
+    const WHATSAPP_NUMBER = "628986096048"; // Nomor WA: 089-8609-6048
+
+    const MENU_ITEMS = [
+      {
+        id: "matcha-micu",
+        name: "Matcha Micu",
+        price: 25000,
+        category: "bestseller",
+        tag: "Best Seller",
+        image: "21212.jpg",
+        fallbackColor: "#789f43",
+        desc: "Lapisan krim tiramisu lumer dengan taburan bubuk matcha Jepang premium yang harum."
+      },
+      {
+        id: "cookies-cream",
+        name: "Cookies & Cream",
+        price: 25000,
+        category: "classic",
+        tag: "Favorit",
+        image: "21211.jpg",
+        fallbackColor: "#3f3835",
+        desc: "Krim lembut creamy berpadu remahan biskuit cokelat hitam renyah yang manis pas."
+      },
+      {
+        id: "biscoff-lotus",
+        name: "Biscoff Lotus",
+        price: 25000,
+        category: "bestseller",
+        tag: "Premium",
+        image: "21210.jpg",
+        fallbackColor: "#b86b28",
+        desc: "Perpaduan krim lembut dengan remahan karamel Lotus Biscoff dan biskuit utuh di atasnya."
+      },
+      {
+        id: "classic-choco",
+        name: "Classic Choco",
+        price: 25000,
+        category: "classic",
+        tag: "Klasik",
+        image: "21209.jpg",
+        fallbackColor: "#5c3324",
+        desc: "Rasa autentik tiramisu klasik dengan krim lembut dan taburan bubuk kakao pekat."
+      },
+      {
+        id: "stroberi-misu",
+        name: "Stroberi Misu",
+        price: 25000,
+        category: "fruity",
+        tag: "Fresh Fruit",
+        image: "21208.jpg",
+        fallbackColor: "#c8323b",
+        desc: "Krim manis lembut berpadu selai stroberi segar dan topping buah stroberi utuh."
+      },
+      {
+        id: "creamy-mango",
+        name: "Creamy Mango",
+        price: 25000,
+        category: "fruity",
+        tag: "Segar",
+        image: "21207.jpg",
+        fallbackColor: "#e59a10",
+        desc: "Potongan buah mangga manis melimpah di atas lapisan krim tiramisu dingin yang segar."
+      }
+    ];
+
+    // State keranjang belanja
+    let cart = {};
+    let currentFilter = "all";
+
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function createFallbackSVG(title, bgColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500">
+        <rect width="100%" height="100%" fill="${bgColor}"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">${title}</text>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="16">${STORE_NAME}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const filtered = currentFilter === "all"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === currentFilter);
+
+      document.getElementById("menu-count").textContent = `${filtered.length} Menu Tersedia`;
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const fallback = createFallbackSVG(item.name, item.fallbackColor);
+
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="card-tag">${item.tag}</span>
+              <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallback}';" />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${item.name}</h3>
+              <p class="card-desc">${item.desc}</p>
+              <div class="card-footer">
+                <span class="price">${formatRupiah(item.price)}</span>
+                ${qty === 0
+                  ? `<button class="btn-add" onclick="updateQty('${item.id}', 1)">+ Pilih</button>`
+                  : `<div class="qty-control">
+                      <button class="qty-btn" onclick="updateQty('${item.id}', -1)">−</button>
+                      <span class="qty-val">${qty}</span>
+                      <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterMenu(category, btnEl) {
+      currentFilter = category;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderMenu();
+    }
+
+    function updateQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+      updateCartBar();
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const items = [];
+
+      for (const item of MENU_ITEMS) {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+     
